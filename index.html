@@ -1,251 +1,324 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BRIEFING</title>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+/* ── TOKENS ── */
 :root{
-  --blue:#1a6ef5;--blue-dim:rgba(26,110,245,0.07);--blue-border:rgba(26,110,245,0.22);
-  --white:#fff;--off:#f7f8fa;--g50:#f3f4f6;--g100:#e8eaed;--g200:#d0d4da;
-  --g400:#9ca3af;--g600:#4b5563;--black:#0b0d10;
-  --text:#0f1117;--text2:#4b5563;--text3:#9ca3af;--line:#e5e7eb;
-  --red:#dc2626;--green:#15803d;--amber:#b45309;--purple:#7c3aed;
-  --tag-tip:#dbeafe;--tag-tip-t:#1e40af;
-  --tag-ins:#f0fdf4;--tag-ins-t:#166534;
-  --tag-exc:#fef3c7;--tag-exc-t:#92400e;
-  --tag-ana:#f5f3ff;--tag-ana-t:#6b21a8;
-  --tag-gen:#f3f4f6;--tag-gen-t:#374151;
+  --blue:#2563eb;
+  --blue-h:#1d4ed8;
+  --blue-dim:rgba(37,99,235,0.08);
+  --blue-border:rgba(37,99,235,0.2);
+
+  --bg:#f4f5f7;
+  --surface:#ffffff;
+  --surface2:#f8f9fb;
+  --border:#e2e4e8;
+  --border2:#eceef1;
+
+  --ink:#0d1117;
+  --ink2:#4a5160;
+  --ink3:#8b91a0;
+  --ink4:#b8bcc8;
+
+  --red:#dc2626;--red-dim:rgba(220,38,38,0.08);
+  --green:#16803c;--green-dim:rgba(22,128,60,0.08);--green-border:rgba(22,128,60,0.2);
+  --amber:#b45208;--amber-dim:rgba(180,82,8,0.08);--amber-border:rgba(180,82,8,0.2);
+  --purple:#7c3aed;
+
+  --tag-tip:#dbeafe;--tag-tip-t:#1e3fa8;
+  --tag-ins:#dcfce7;--tag-ins-t:#145c2e;
+  --tag-exc:#fef3c7;--tag-exc-t:#8a3c06;
+  --tag-ana:#f3eeff;--tag-ana-t:#5b21b6;
+  --tag-gen:#f0f1f4;--tag-gen-t:#374151;
+
+  --radius:8px;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.06);
+  --shadow-hover:0 4px 20px rgba(0,0,0,.1);
 }
-html{font-size:14px;-webkit-font-smoothing:antialiased}
-body{background:var(--off);color:var(--text);font-family:'Georgia',serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
 
-/* LOGIN */
-#loginScreen{position:fixed;inset:0;background:var(--black);display:flex;align-items:center;justify-content:center;z-index:1000}
-.lbox{background:#111;border:1px solid #1e1e1e;border-radius:10px;padding:2.5rem 2rem;width:340px;display:flex;flex-direction:column;gap:1.1rem}
-.llogo{font-family:'Helvetica Neue',sans-serif;font-size:20px;font-weight:800;color:#fff;letter-spacing:.08em;display:flex;align-items:center;gap:9px}
-.llogo-sq{width:9px;height:9px;background:var(--blue);border-radius:2px}
-.lsub{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:#444;margin-top:-6px}
-.llbl{font-family:'Helvetica Neue',sans-serif;font-size:9px;font-weight:700;color:#555;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
-.linput{width:100%;background:#1a1a1a;border:1px solid #252525;border-radius:5px;color:#fff;font-family:'Helvetica Neue',sans-serif;font-size:14px;padding:10px 12px;outline:none;transition:border .15s}
-.linput:focus{border-color:var(--blue)}
-.lbtn{width:100%;background:var(--blue);color:#fff;border:none;border-radius:5px;font-family:'Helvetica Neue',sans-serif;font-size:13px;font-weight:700;padding:11px;cursor:pointer;letter-spacing:.04em;transition:opacity .15s}
-.lbtn:hover{opacity:.88}
-.lerr{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:#f87171;text-align:center;display:none}
-.lerr.show{display:block}
-.lhint{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:#2a2a2a;text-align:center}
+[data-theme="dark"]{
+  --bg:#0d0f12;
+  --surface:#161a20;
+  --surface2:#1c2028;
+  --border:#252a33;
+  --border2:#1e2330;
+  --ink:#e8eaf0;
+  --ink2:#9aa0b0;
+  --ink3:#5a6070;
+  --ink4:#363c48;
+  --blue:#4b8ef8;
+  --blue-h:#3b7aee;
+  --blue-dim:rgba(75,142,248,0.1);
+  --blue-border:rgba(75,142,248,0.25);
+  --shadow:0 1px 3px rgba(0,0,0,.2),0 4px 16px rgba(0,0,0,.3);
+  --shadow-hover:0 4px 20px rgba(0,0,0,.4);
+  --tag-tip:#1e3a6e;--tag-tip-t:#93c5fd;
+  --tag-ins:#14532d;--tag-ins-t:#86efac;
+  --tag-exc:#451a03;--tag-exc-t:#fcd34d;
+  --tag-ana:#3b0764;--tag-ana-t:#d8b4fe;
+  --tag-gen:#1c2028;--tag-gen-t:#9aa0b0;
+}
 
-/* HEADER */
-.hdr{height:50px;background:var(--black);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-.logo{font-family:'Helvetica Neue',sans-serif;font-size:15px;font-weight:800;letter-spacing:.08em;color:#fff;text-transform:uppercase;display:flex;align-items:center;gap:8px;user-select:none}
-.logo-sq{width:8px;height:8px;background:var(--blue);border-radius:1px}
-.hdr-r{display:flex;align-items:center;gap:.9rem}
-.hdr-clock{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:rgba(255,255,255,.28);letter-spacing:.05em}
-.hdr-info{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:rgba(255,255,255,.4)}
-.logout-btn{font-family:'Helvetica Neue',sans-serif;font-size:9px;color:rgba(255,255,255,.25);background:none;border:1px solid rgba(255,255,255,.1);padding:2px 8px;border-radius:3px;cursor:pointer;transition:all .15s;letter-spacing:.04em}
-.logout-btn:hover{color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.3)}
+html{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background:var(--bg);color:var(--ink);font-family:'Georgia',serif;height:100vh;display:flex;flex-direction:column;overflow:hidden;transition:background .2s,color .2s}
 
-/* PROGRESS */
-.progress{height:2px;background:#111;flex-shrink:0}
-.prog-bar{height:100%;width:0;background:var(--blue);transition:width .2s}
+/* ── LOGIN ── */
+#ls{position:fixed;inset:0;background:#080a0d;display:flex;align-items:center;justify-content:center;z-index:9999;backdrop-filter:blur(20px)}
+.lb{background:#111318;border:1px solid #1e2330;border-radius:14px;padding:2.8rem 2.4rem;width:380px;display:flex;flex-direction:column;gap:1.3rem;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.lb-logo{font-family:'Helvetica Neue',sans-serif;font-size:24px;font-weight:800;color:#fff;letter-spacing:.08em;display:flex;align-items:center;gap:10px}
+.lb-sq{width:11px;height:11px;background:var(--blue);border-radius:3px;flex-shrink:0;box-shadow:0 0 16px var(--blue)}
+.lb-sub{font-family:'Helvetica Neue',sans-serif;font-size:12px;color:#3a4050;margin-top:-8px;letter-spacing:.03em}
+.lf{display:flex;flex-direction:column;gap:5px}
+.ll{font-family:'Helvetica Neue',sans-serif;font-size:9px;font-weight:700;color:#3a4050;letter-spacing:.14em;text-transform:uppercase}
+.li{background:#1a1e26;border:1px solid #252b38;border-radius:7px;color:#e8eaf0;font-family:'Helvetica Neue',sans-serif;font-size:15px;padding:12px 14px;outline:none;width:100%;transition:border .15s,box-shadow .15s}
+.li:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(75,142,248,.15)}
+.lb-btn{background:var(--blue);color:#fff;border:none;border-radius:8px;font-family:'Helvetica Neue',sans-serif;font-size:14px;font-weight:700;padding:13px;cursor:pointer;letter-spacing:.04em;transition:all .15s;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+.lb-btn:hover{background:var(--blue-h);box-shadow:0 6px 20px rgba(37,99,235,.5);transform:translateY(-1px)}
+.le{font-family:'Helvetica Neue',sans-serif;font-size:12px;color:#f87171;text-align:center;display:none}
+.le.show{display:block}
+.lb-hint{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:#252b38;text-align:center}
 
-/* TOOLBAR */
-.toolbar{height:40px;background:var(--white);border-bottom:1px solid var(--line);padding:0 1rem;display:flex;align-items:center;gap:1px;flex-shrink:0;overflow-x:auto}
-.f-btn{font-family:'Helvetica Neue',sans-serif;font-size:11px;font-weight:500;padding:4px 11px;border:none;background:transparent;color:var(--text3);cursor:pointer;border-radius:4px;transition:all .12s;white-space:nowrap;flex-shrink:0}
-.f-btn:hover{color:var(--text2);background:var(--g50)}
-.f-btn.on{color:var(--blue);background:var(--blue-dim);font-weight:700}
-.tb-sep{width:1px;height:16px;background:var(--line);margin:0 3px;flex-shrink:0}
-.tb-r{margin-left:auto;display:flex;align-items:center;gap:5px;flex-shrink:0;padding-left:8px}
-.search{font-family:'Helvetica Neue',sans-serif;font-size:11px;background:var(--g50);border:1px solid var(--line);color:var(--text);padding:4px 10px;width:170px;outline:none;border-radius:5px}
-.search:focus{border-color:var(--blue);background:var(--white)}
-.refresh{font-family:'Helvetica Neue',sans-serif;font-size:11px;font-weight:500;padding:4px 11px;border:1px solid var(--line);background:var(--white);color:var(--text2);cursor:pointer;border-radius:5px;display:flex;align-items:center;gap:4px;transition:all .12s}
-.refresh:hover{border-color:var(--blue);color:var(--blue)}
-.spi{display:inline-block}
+/* ── HEADER ── */
+.hdr{height:52px;background:var(--surface);border-bottom:1px solid var(--border);padding:0 1.4rem;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;z-index:50}
+.logo{font-family:'Helvetica Neue',sans-serif;font-size:15px;font-weight:800;letter-spacing:.1em;color:var(--ink);text-transform:uppercase;display:flex;align-items:center;gap:8px;user-select:none}
+.logo-sq{width:8px;height:8px;background:var(--blue);border-radius:2px;box-shadow:0 0 8px var(--blue)}
+.hdr-r{display:flex;align-items:center;gap:.8rem}
+.hdr-clock{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--ink3);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.hdr-count{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--ink3)}
+.hdr-user{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.avatar{width:26px;height:26px;border-radius:50%;background:var(--blue-dim);border:1px solid var(--blue-border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--blue);font-family:'Helvetica Neue',sans-serif}
+
+/* ICON BTNS */
+.icon-btn{width:32px;height:32px;border-radius:7px;border:1px solid var(--border);background:var(--surface2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s;color:var(--ink2)}
+.icon-btn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-dim)}
+.signout-btn{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:var(--ink3);background:none;border:1px solid var(--border);padding:4px 9px;border-radius:5px;cursor:pointer;transition:all .15s;letter-spacing:.03em}
+.signout-btn:hover{color:var(--red);border-color:var(--red)}
+
+/* ── PROGRESS ── */
+.prog-wrap{height:2px;background:var(--border2);flex-shrink:0;position:relative;overflow:hidden}
+.prog-bar{height:100%;width:0;background:var(--blue);transition:width .25s ease;border-radius:1px}
+
+/* ── NEXT REFRESH INDICATOR ── */
+.refresh-ticker{height:2px;background:var(--border2);flex-shrink:0;overflow:hidden}
+.refresh-ticker-bar{height:100%;background:linear-gradient(90deg,transparent,var(--blue-border));animation:none;transition:width linear}
+
+/* ── NAV ── */
+.nav{height:44px;background:var(--surface);border-bottom:1px solid var(--border);padding:0 1.4rem;display:flex;align-items:center;gap:2px;flex-shrink:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nb{font-family:'Helvetica Neue',sans-serif;font-size:12px;font-weight:500;padding:5px 13px;border:none;background:transparent;color:var(--ink3);cursor:pointer;border-radius:6px;transition:all .12s;white-space:nowrap;flex-shrink:0;letter-spacing:.01em}
+.nb:hover{color:var(--ink);background:var(--surface2)}
+.nb.on{color:var(--blue);background:var(--blue-dim);font-weight:700}
+.nb.board-nb{color:var(--green)}
+.nb.board-nb.on{background:var(--green-dim);color:var(--green)}
+.nav-sep{width:1px;height:18px;background:var(--border);margin:0 3px;flex-shrink:0}
+.nav-r{margin-left:auto;display:flex;align-items:center;gap:6px;flex-shrink:0;padding-left:10px}
+.srch{font-family:'Helvetica Neue',sans-serif;font-size:12px;background:var(--surface2);border:1px solid var(--border);color:var(--ink);padding:6px 12px;width:200px;outline:none;border-radius:7px;transition:all .15s}
+.srch:focus{border-color:var(--blue);background:var(--surface);box-shadow:0 0 0 3px var(--blue-dim)}
+.srch::placeholder{color:var(--ink4)}
+.rfr{font-family:'Helvetica Neue',sans-serif;font-size:12px;font-weight:600;padding:5px 13px;border:1px solid var(--border);background:var(--surface);color:var(--ink2);cursor:pointer;border-radius:7px;transition:all .15s;display:flex;align-items:center;gap:5px}
+.rfr:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-dim)}
+.spi{display:inline-block;font-size:13px}
 .refreshing .spi{animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* LAYOUT */
-.app-body{display:flex;flex:1;min-height:0;overflow:hidden}
+/* ── LAYOUT ── */
+.app{display:flex;flex:1;min-height:0;overflow:hidden}
 
-/* SIDEBAR */
-.sidebar{width:195px;flex-shrink:0;background:var(--white);border-right:1px solid var(--line);overflow-y:auto;padding:.5rem 0}
-.sb-lbl{font-family:'Helvetica Neue',sans-serif;font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);padding:8px 1rem 3px}
-.sb-item{display:flex;align-items:center;justify-content:space-between;padding:5px 1rem;cursor:pointer;transition:background .1s;border-left:2px solid transparent}
-.sb-item:hover{background:var(--g50)}
-.sb-item.on{background:var(--blue-dim);border-left-color:var(--blue)}
-.sb-name{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--text2);display:flex;align-items:center;gap:6px}
-.sb-item.on .sb-name{color:var(--blue);font-weight:600}
-.sb-flag{font-size:13px;line-height:1}
-.sb-cnt{font-family:'Helvetica Neue',sans-serif;font-size:9px;color:var(--text3);background:var(--g50);padding:1px 5px;border-radius:8px;min-width:18px;text-align:center}
-.sb-cnt.ok{color:var(--text2);background:var(--g100)}
-.sb-cnt.err{color:var(--red);background:#fef2f2}
-.sb-div{height:1px;background:var(--line);margin:.3rem .75rem}
+/* ── SIDEBAR ── */
+.sb{width:200px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;padding:.5rem 0}
+.sb::-webkit-scrollbar{width:3px}
+.sb::-webkit-scrollbar-thumb{background:var(--border)}
+.sb-lbl{font-family:'Helvetica Neue',sans-serif;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink4);padding:10px 1rem 4px}
+.sb-row{display:flex;align-items:center;justify-content:space-between;padding:5px 1rem;cursor:pointer;border-left:2px solid transparent;transition:all .1s}
+.sb-row:hover{background:var(--surface2)}
+.sb-row.on{background:var(--blue-dim);border-left-color:var(--blue)}
+.sb-name{font-family:'Helvetica Neue',sans-serif;font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.sb-row.on .sb-name{color:var(--blue);font-weight:600}
+.sb-badge{font-family:'Helvetica Neue',sans-serif;font-size:9px;color:var(--ink4);background:var(--surface2);padding:1px 6px;border-radius:8px;min-width:20px;text-align:center;transition:all .2s}
+.sb-badge.ok{color:var(--ink2);background:var(--border)}
+.sb-badge.loading{color:var(--blue);background:var(--blue-dim)}
+.sb-badge.err{color:var(--red);background:var(--red-dim)}
+.sb-div{height:1px;background:var(--border2);margin:.3rem .8rem}
 
-/* FEED */
-.feed{flex:1;overflow-y:auto;background:var(--off);min-width:0}
-.feed-inner{max-width:940px;padding:.75rem 1rem 3rem}
+/* ── FEED ── */
+.feed{flex:1;overflow-y:auto;background:var(--bg);min-width:0}
+.feed::-webkit-scrollbar{width:5px}
+.feed::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.feed-inner{max-width:1000px;padding:1rem 1.2rem 4rem}
 
-/* BANNERS */
-.banner{border-radius:5px;padding:.45rem .75rem;font-family:'Helvetica Neue',sans-serif;font-size:11px;margin-bottom:.5rem;display:none}
-.banner.show{display:block}
-.b-warn{background:#fef9c3;border:1px solid #fde68a;color:#92400e}
+/* ── BANNER ── */
+.banner{border-radius:8px;padding:.55rem 1rem;font-family:'Helvetica Neue',sans-serif;font-size:12px;margin-bottom:.7rem;display:none;display:flex;align-items:center;gap:.5rem}
+.banner.show{display:flex}
 .b-info{background:var(--blue-dim);border:1px solid var(--blue-border);color:var(--blue)}
+.b-warn{background:var(--amber-dim);border:1px solid var(--amber-border);color:var(--amber)}
+.banner-close{margin-left:auto;cursor:pointer;opacity:.6;font-size:14px}
+.banner-close:hover{opacity:1}
 
-/* SECTION HDR */
-.sec-hdr{display:flex;align-items:center;gap:.5rem;margin:.8rem 0 .4rem;padding-bottom:.35rem;border-bottom:2px solid var(--black)}
-.sec-hdr h2{font-family:'Helvetica Neue',sans-serif;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--black)}
-.sec-hdr.blue{border-color:var(--blue)}
-.sec-hdr.blue h2{color:var(--blue)}
-.sec-hdr.amber{border-color:var(--amber)}
-.sec-hdr.amber h2{color:var(--amber)}
-.sec-hdr.green{border-color:var(--green)}
-.sec-hdr.green h2{color:var(--green)}
-.sec-cnt{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:var(--text3);margin-left:auto}
+/* ── STATUS BAR ── */
+.status-bar{height:28px;background:var(--surface);border-top:1px solid var(--border);padding:0 1.4rem;display:flex;align-items:center;justify-content:space-between;font-family:'Helvetica Neue',sans-serif;font-size:10px;color:var(--ink3);letter-spacing:.04em;flex-shrink:0}
+.status-r{display:flex;align-items:center;gap:.6rem}
+.status-live{display:flex;align-items:center;gap:5px;color:var(--blue)}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.next-refresh{color:var(--ink4)}
 
-/* COUNTRY TABS */
-.ctabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:.5rem}
-.ctab{font-family:'Helvetica Neue',sans-serif;font-size:10px;font-weight:500;padding:3px 10px;border:1px solid var(--line);background:var(--white);color:var(--text2);cursor:pointer;border-radius:4px;transition:all .12s;display:flex;align-items:center;gap:4px}
-.ctab:hover{border-color:var(--blue);color:var(--blue)}
-.ctab.on{background:var(--black);color:var(--white);border-color:var(--black)}
+/* ── COUNTRY SECTION ── */
+.c-sec{margin-bottom:1.6rem}
+.c-hdr{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;padding-bottom:.5rem;border-bottom:2px solid var(--ink)}
+.c-flag{font-size:22px;line-height:1;flex-shrink:0}
+.c-name{font-family:'Helvetica Neue',sans-serif;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
+.c-sub{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--ink3);margin-left:.25rem}
+.c-count{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--ink3)}
+.c-tr-btn{font-family:'Helvetica Neue',sans-serif;font-size:10px;font-weight:600;color:var(--blue);background:var(--blue-dim);border:1px solid var(--blue-border);cursor:pointer;padding:3px 10px;border-radius:5px;transition:all .15s;margin-left:auto}
+.c-tr-btn:hover{background:var(--blue);color:#fff}
+.c-hdr.blue{border-color:var(--blue)}
+.c-hdr.blue .c-name{color:var(--blue)}
+.c-hdr.amber{border-color:var(--amber)}
+.c-hdr.amber .c-name{color:var(--amber)}
+.c-hdr.green{border-color:var(--green)}
+.c-hdr.green .c-name{color:var(--green)}
 
-/* NEWS CARD */
-.card{background:var(--white);border:1px solid var(--line);border-radius:6px;margin-bottom:.35rem;overflow:hidden;cursor:pointer;transition:box-shadow .15s,border-color .15s}
-.card:hover{box-shadow:0 2px 12px rgba(0,0,0,.07);border-color:var(--g200)}
-.card.feat{border-left:3px solid var(--blue)}
-.card.gov-card{border-left:3px solid var(--amber)}
-.card-hero{width:100%;height:150px;object-fit:cover;background:var(--g100);display:block}
-.card-body{padding:.6rem .85rem;display:grid;grid-template-columns:1fr auto;gap:0 .75rem;align-items:start}
-.card-body.has-thumb{grid-template-columns:1fr 100px}
-.card-thumb{width:100px;height:68px;object-fit:cover;border-radius:4px;background:var(--g100);flex-shrink:0;margin-top:2px}
-.card-l{}
-.card-chips{display:flex;align-items:center;gap:3px;margin-bottom:.28rem;flex-wrap:wrap}
-.chip{font-family:'Helvetica Neue',sans-serif;font-size:8px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 5px;border-radius:3px}
-.chip-region{background:var(--g100);color:var(--text2)}
-.chip-country{background:var(--black);color:var(--white)}
-.chip-gov{background:var(--amber);color:var(--white)}
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.5rem}
+
+/* ── CARD ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:box-shadow .15s,border-color .15s,transform .15s;display:flex;flex-direction:column;animation:fadeUp .25s ease both}
+.card:hover{box-shadow:var(--shadow-hover);border-color:var(--border2);transform:translateY(-1px)}
+.card.feat{border-top:3px solid var(--blue)}
+.card.gov{border-top:3px solid var(--amber)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.card-img{width:100%;height:180px;object-fit:cover;background:var(--surface2);display:block;flex-shrink:0}
+.card-body{padding:.85rem 1rem;display:grid;grid-template-columns:1fr auto;gap:0 .9rem;align-items:start;flex:1}
+.card-body.has-thumb{grid-template-columns:1fr 110px}
+.card-thumb{width:110px;height:76px;object-fit:cover;border-radius:6px;background:var(--surface2);flex-shrink:0;margin-top:3px}
+
+.card-chips{display:flex;align-items:center;gap:4px;margin-bottom:.4rem;flex-wrap:wrap}
+.chip{font-family:'Helvetica Neue',sans-serif;font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:4px;line-height:1.5}
 .chip-lang{background:var(--blue-dim);color:var(--blue);border:1px solid var(--blue-border)}
-.chip-ai{background:var(--blue);color:var(--white)}
-.card-title{font-family:'Georgia',serif;font-size:13.5px;font-weight:normal;line-height:1.5;color:var(--text);margin-bottom:.22rem}
-.card-title.tr{color:var(--text3);font-style:italic;font-family:'Helvetica Neue',sans-serif;font-size:12px}
-.card-sum{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--text2);line-height:1.5;margin-bottom:.28rem}
-.card-acts{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
-.tr-btn{font-family:'Helvetica Neue',sans-serif;font-size:9px;font-weight:600;color:var(--blue);background:var(--blue-dim);border:1px solid var(--blue-border);cursor:pointer;padding:2px 7px;border-radius:3px;transition:all .12s;text-transform:uppercase}
-.tr-btn:hover{background:var(--blue);color:var(--white)}
-.src-lnk{font-family:'Helvetica Neue',sans-serif;font-size:9px;color:var(--text3);text-decoration:none;transition:color .12s;display:inline-flex;align-items:center;gap:3px}
+.chip-ai{background:var(--blue);color:#fff}
+.chip-gov{background:var(--amber);color:#fff}
+.chip-new{background:#fecaca;color:#991b1b;animation:newblink 2s ease 3}
+@keyframes newblink{0%,100%{opacity:1}50%{opacity:.4}}
+
+.card-title{font-family:'Georgia',serif;font-size:15.5px;font-weight:normal;line-height:1.55;color:var(--ink);margin-bottom:.35rem}
+.card-title.tr{color:var(--ink3);font-style:italic;font-family:'Helvetica Neue',sans-serif;font-size:13px}
+.card-sum{font-family:'Helvetica Neue',sans-serif;font-size:12.5px;color:var(--ink2);line-height:1.6;margin-bottom:.4rem}
+
+.card-foot{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.card-ts{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--ink3);display:flex;align-items:center;gap:4px}
+.card-ts-full{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:var(--ink4);margin-left:2px}
+.tr-btn{font-family:'Helvetica Neue',sans-serif;font-size:10px;font-weight:600;color:var(--blue);background:var(--blue-dim);border:1px solid var(--blue-border);cursor:pointer;padding:3px 9px;border-radius:5px;transition:all .15s}
+.tr-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tr-btn:disabled{opacity:.4;cursor:wait}
+.src-lnk{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--ink3);text-decoration:none;transition:color .12s;margin-left:auto}
 .src-lnk:hover{color:var(--blue)}
-.card-time{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:var(--text3);white-space:nowrap;text-align:right;padding-top:2px}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;margin-bottom:.35rem}
 
-/* TR-ALL BAR */
-.tr-bar{background:var(--blue-dim);border:1px solid var(--blue-border);border-radius:5px;padding:.38rem .75rem;margin-bottom:.4rem;display:flex;align-items:center;justify-content:space-between}
-.tr-bar span{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:var(--blue)}
+.card-meta{text-align:right;padding-top:3px}
+.card-ago{font-family:'Helvetica Neue',sans-serif;font-size:12px;color:var(--ink3);white-space:nowrap;display:block;font-weight:500}
+.card-date{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:var(--ink4);white-space:nowrap;display:block;margin-top:2px}
 
-/* DOC CARD */
-.doc-card{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:.55rem .85rem;margin-bottom:.3rem;cursor:pointer;display:flex;align-items:flex-start;gap:.65rem;transition:all .12s}
-.doc-card:hover{border-color:var(--blue);background:var(--blue-dim)}
-.doc-icon{width:28px;height:28px;background:var(--blue-dim);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
-.doc-title{font-family:'Helvetica Neue',sans-serif;font-size:12px;font-weight:600;color:var(--text);line-height:1.35;margin-bottom:2px}
-.doc-meta{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:var(--text3)}
+/* ── DOC CARD ── */
+.doc-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.75rem 1rem;margin-bottom:.4rem;cursor:pointer;display:flex;align-items:flex-start;gap:.85rem;transition:all .15s}
+.doc-card:hover{border-color:var(--blue);background:var(--blue-dim);transform:translateX(2px)}
+.doc-icon{width:36px;height:36px;background:var(--blue-dim);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;border:1px solid var(--blue-border)}
+.doc-title{font-family:'Helvetica Neue',sans-serif;font-size:13px;font-weight:600;color:var(--ink);line-height:1.4;margin-bottom:3px}
+.doc-meta{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--ink3)}
 
-/* DISCUSSION BOARD */
-.board-toolbar{display:flex;align-items:center;gap:.4rem;margin-bottom:.5rem;flex-wrap:wrap}
-.new-post-btn{font-family:'Helvetica Neue',sans-serif;font-size:11px;font-weight:700;background:var(--blue);color:#fff;border:none;border-radius:5px;padding:6px 16px;cursor:pointer;transition:opacity .15s;letter-spacing:.03em}
-.new-post-btn:hover{opacity:.85}
-.tag-filter-btn{font-family:'Helvetica Neue',sans-serif;font-size:10px;font-weight:500;padding:4px 10px;border:1px solid var(--line);background:var(--white);color:var(--text2);cursor:pointer;border-radius:4px;transition:all .12s}
-.tag-filter-btn:hover{border-color:var(--blue);color:var(--blue)}
-.tag-filter-btn.on{background:var(--black);color:#fff;border-color:var(--black)}
+/* ── BOARD ── */
+.board-bar{display:flex;align-items:center;gap:.4rem;margin-bottom:.65rem;flex-wrap:wrap}
+.new-post-btn{font-family:'Helvetica Neue',sans-serif;font-size:12px;font-weight:700;background:var(--green);color:#fff;border:none;border-radius:7px;padding:7px 18px;cursor:pointer;transition:all .15s;box-shadow:0 2px 8px var(--green-dim)}
+.new-post-btn:hover{opacity:.88;transform:translateY(-1px)}
+.tag-fb{font-family:'Helvetica Neue',sans-serif;font-size:11px;font-weight:500;padding:5px 12px;border:1px solid var(--border);background:var(--surface);color:var(--ink2);cursor:pointer;border-radius:6px;transition:all .12s}
+.tag-fb:hover{border-color:var(--green);color:var(--green)}
+.tag-fb.on{background:var(--green);color:#fff;border-color:var(--green)}
 
 /* POST FORM */
-.post-form{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:1rem;margin-bottom:.6rem;border-top:3px solid var(--blue)}
-.pf-title{font-family:'Helvetica Neue',sans-serif;font-size:13px;font-weight:700;color:var(--text);margin-bottom:.75rem}
-.pf-row{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-bottom:.4rem}
-.pf-full{margin-bottom:.4rem}
-.pf-lbl{font-family:'Helvetica Neue',sans-serif;font-size:9px;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
-.pf-inp{width:100%;background:var(--g50);border:1px solid var(--line);border-radius:4px;font-family:'Helvetica Neue',sans-serif;font-size:12px;color:var(--text);padding:7px 10px;outline:none;transition:border .12s}
-.pf-inp:focus{border-color:var(--blue);background:var(--white)}
-.pf-ta{width:100%;background:var(--g50);border:1px solid var(--line);border-radius:4px;font-family:'Helvetica Neue',sans-serif;font-size:12px;color:var(--text);padding:7px 10px;outline:none;resize:vertical;min-height:80px;transition:border .12s}
-.pf-ta:focus{border-color:var(--blue);background:var(--white)}
-.pf-tags{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.5rem}
-.pf-tag{font-family:'Helvetica Neue',sans-serif;font-size:10px;font-weight:600;padding:4px 10px;border-radius:4px;cursor:pointer;border:2px solid transparent;transition:all .12s;letter-uppercase:uppercase}
-.pf-tag.sel{border-color:var(--black)}
+.pf{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.3rem;margin-bottom:.75rem;border-top:3px solid var(--green);box-shadow:var(--shadow)}
+.pf-hdr{font-family:'Helvetica Neue',sans-serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:1rem}
+.pf-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.5rem}
+.pf-full{margin-bottom:.5rem}
+.pf-lbl{font-family:'Helvetica Neue',sans-serif;font-size:9px;font-weight:700;color:var(--ink3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.pf-i{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:6px;font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--ink);padding:9px 12px;outline:none;transition:border .12s}
+.pf-i:focus{border-color:var(--green);background:var(--surface)}
+.pf-ta{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:6px;font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--ink);padding:9px 12px;outline:none;resize:vertical;min-height:90px;transition:border .12s}
+.pf-ta:focus{border-color:var(--green);background:var(--surface)}
+.pf-tags{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.65rem}
+.pf-tag{font-family:'Helvetica Neue',sans-serif;font-size:11px;font-weight:600;padding:5px 13px;border-radius:6px;cursor:pointer;border:2px solid transparent;transition:all .12s;user-select:none}
+.pf-tag.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--blue-dim)}
 .tag-Tip{background:var(--tag-tip);color:var(--tag-tip-t)}
 .tag-Insight{background:var(--tag-ins);color:var(--tag-ins-t)}
 .tag-Exclusive{background:var(--tag-exc);color:var(--tag-exc-t)}
 .tag-Analysis{background:var(--tag-ana);color:var(--tag-ana-t)}
 .tag-General{background:var(--tag-gen);color:var(--tag-gen-t)}
-.pf-acts{display:flex;align-items:center;gap:.4rem}
-.pf-submit{font-family:'Helvetica Neue',sans-serif;font-size:11px;font-weight:700;background:var(--blue);color:#fff;border:none;border-radius:4px;padding:7px 18px;cursor:pointer;transition:opacity .15s}
-.pf-submit:hover{opacity:.85}
-.pf-cancel{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--text3);background:none;border:none;cursor:pointer;padding:7px 8px}
-.pf-err{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:var(--red);display:none}
+.pf-acts{display:flex;align-items:center;gap:.5rem}
+.pf-sub{font-family:'Helvetica Neue',sans-serif;font-size:13px;font-weight:700;background:var(--green);color:#fff;border:none;border-radius:6px;padding:9px 22px;cursor:pointer;transition:all .15s}
+.pf-sub:hover{opacity:.87}
+.pf-can{font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--ink3);background:none;border:none;cursor:pointer;padding:9px 10px}
+.pf-err{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--red);display:none}
 .pf-err.show{display:block}
 
-/* THREAD CARD */
-.thread{background:var(--white);border:1px solid var(--line);border-radius:8px;margin-bottom:.5rem;overflow:hidden}
-.thread-main{padding:.75rem .9rem;cursor:pointer;transition:background .1s}
-.thread-main:hover{background:var(--g50)}
-.th-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem;margin-bottom:.35rem}
-.th-tag-wrap{display:flex;align-items:center;gap:.35rem;margin-bottom:.35rem;flex-wrap:wrap}
-.th-tag{font-family:'Helvetica Neue',sans-serif;font-size:9px;font-weight:700;padding:2px 7px;border-radius:3px;letter-spacing:.06em;text-transform:uppercase}
-.th-poster{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:var(--text3)}
-.th-title{font-family:'Georgia',serif;font-size:14px;font-weight:normal;line-height:1.5;color:var(--text);margin-bottom:.3rem}
-.th-body{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--text2);line-height:1.55;margin-bottom:.35rem}
-.th-url{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:var(--blue);text-decoration:none;word-break:break-all}
+/* THREAD */
+.thread{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:.55rem;overflow:hidden;box-shadow:var(--shadow);transition:box-shadow .15s}
+.thread:hover{box-shadow:var(--shadow-hover)}
+.thread-main{padding:1rem 1.1rem;cursor:pointer}
+.th-tagrow{display:flex;align-items:center;gap:.45rem;margin-bottom:.45rem;flex-wrap:wrap}
+.th-tag{font-family:'Helvetica Neue',sans-serif;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase}
+.th-poster{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--ink3)}
+.th-rc{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--ink3)}
+.th-title{font-family:'Georgia',serif;font-size:17px;font-weight:normal;line-height:1.5;color:var(--ink);margin-bottom:.4rem}
+.th-body{font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--ink2);line-height:1.6;margin-bottom:.45rem}
+.th-url{font-family:'Helvetica Neue',sans-serif;font-size:12px;color:var(--blue);text-decoration:none;word-break:break-all;display:block;margin-bottom:.4rem}
 .th-url:hover{text-decoration:underline}
-.th-meta{display:flex;align-items:center;gap:.6rem;margin-top:.35rem}
-.th-time{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:var(--text3)}
-.th-reply-count{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:var(--text3)}
-.th-actions{display:flex;align-items:center;gap:.35rem;flex-shrink:0}
-.th-reply-btn{font-family:'Helvetica Neue',sans-serif;font-size:9px;font-weight:600;color:var(--blue);background:var(--blue-dim);border:1px solid var(--blue-border);cursor:pointer;padding:2px 8px;border-radius:3px;transition:all .12s}
-.th-reply-btn:hover{background:var(--blue);color:#fff}
-.th-del{font-family:'Helvetica Neue',sans-serif;font-size:9px;color:var(--text3);background:none;border:1px solid var(--line);border-radius:3px;padding:2px 7px;cursor:pointer;transition:all .12s}
+.th-row{display:flex;align-items:center;gap:.5rem;margin-top:.5rem;flex-wrap:wrap}
+.th-rb{font-family:'Helvetica Neue',sans-serif;font-size:10px;font-weight:600;color:var(--blue);background:var(--blue-dim);border:1px solid var(--blue-border);cursor:pointer;padding:4px 12px;border-radius:5px;transition:all .12s}
+.th-rb:hover{background:var(--blue);color:#fff}
+.th-del{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:var(--ink3);background:none;border:1px solid var(--border);border-radius:5px;padding:4px 10px;cursor:pointer;transition:all .12s}
 .th-del:hover{color:var(--red);border-color:var(--red)}
-
-/* REPLIES */
-.replies{border-top:1px solid var(--line);background:var(--g50)}
-.reply{padding:.55rem .9rem .55rem 1.2rem;border-bottom:1px solid var(--line);border-left:3px solid transparent}
+.replies-wrap{border-top:1px solid var(--border);background:var(--surface2)}
+.reply{padding:.7rem 1.1rem .7rem 1.4rem;border-bottom:1px solid var(--border2);display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
 .reply:last-child{border-bottom:none}
-.reply:hover{background:var(--white)}
-.reply-poster{font-family:'Helvetica Neue',sans-serif;font-size:9px;font-weight:700;color:var(--blue);margin-bottom:3px}
-.reply-body{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--text2);line-height:1.5;margin-bottom:3px}
-.reply-time{font-family:'Helvetica Neue',sans-serif;font-size:9px;color:var(--text3)}
-.reply-del{font-family:'Helvetica Neue',sans-serif;font-size:9px;color:var(--text3);background:none;border:none;cursor:pointer;padding:0;margin-left:.4rem}
+.reply-poster{font-family:'Helvetica Neue',sans-serif;font-size:11px;font-weight:700;color:var(--blue);margin-bottom:4px}
+.reply-body{font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--ink2);line-height:1.55}
+.reply-time{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:var(--ink4);margin-top:4px}
+.reply-del{background:none;border:none;cursor:pointer;color:var(--ink4);font-size:12px;flex-shrink:0;padding:2px 4px;transition:color .12s}
 .reply-del:hover{color:var(--red)}
-.reply-form{padding:.5rem .9rem;display:flex;gap:.4rem;align-items:flex-start;border-top:1px solid var(--line)}
-.reply-inp{flex:1;background:var(--white);border:1px solid var(--line);border-radius:4px;font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--text);padding:6px 9px;outline:none;resize:none;min-height:36px;transition:border .12s}
+.reply-form{padding:.6rem 1.1rem;display:flex;gap:.5rem;align-items:flex-start;border-top:1px solid var(--border)}
+.reply-inp{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:6px;font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--ink);padding:8px 11px;outline:none;resize:none;min-height:42px;transition:border .12s}
 .reply-inp:focus{border-color:var(--blue)}
-.reply-post{font-family:'Helvetica Neue',sans-serif;font-size:10px;font-weight:700;background:var(--blue);color:#fff;border:none;border-radius:4px;padding:6px 12px;cursor:pointer;flex-shrink:0}
+.reply-post{font-family:'Helvetica Neue',sans-serif;font-size:12px;font-weight:700;background:var(--blue);color:#fff;border:none;border-radius:6px;padding:8px 15px;cursor:pointer;flex-shrink:0;transition:opacity .15s}
 .reply-post:hover{opacity:.85}
 
-/* EMPTY */
-.empty{padding:3rem 1.5rem;text-align:center;font-family:'Helvetica Neue',sans-serif;font-size:12px;color:var(--text3);line-height:2}
-.ei{font-size:1.8rem;margin-bottom:.5rem;display:block;opacity:.25}
+/* ── EMPTY ── */
+.empty{padding:4rem 2rem;text-align:center;font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--ink3);line-height:2.2}
+.ei{font-size:2.5rem;margin-bottom:.8rem;display:block;opacity:.18}
 
-/* STATUSBAR */
-.statusbar{height:24px;background:var(--black);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;font-family:'Helvetica Neue',sans-serif;font-size:9px;color:rgba(255,255,255,.22);letter-spacing:.05em;flex-shrink:0}
-.status-r{color:var(--blue);opacity:.7}
+/* ── TOAST ── */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);font-family:'Helvetica Neue',sans-serif;font-size:12px;padding:.6rem 1.2rem;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:9998;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-::-webkit-scrollbar{width:4px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:var(--g200);border-radius:2px}
-@media(max-width:700px){.sidebar{display:none}.grid-2{grid-template-columns:1fr}}
+@media(max-width:720px){.sb{display:none}.g2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <!-- LOGIN -->
-<div id="loginScreen">
-  <div class="lbox">
-    <div><div class="llogo"><span class="llogo-sq"></span>BRIEFING</div>
-      <div class="lsub" style="margin-top:6px">Personal News Intelligence</div></div>
-    <div><div class="llbl">Password</div>
-      <input class="linput" id="pwInput" type="password" placeholder="Enter password…"></div>
-    <div><div class="llbl">Your Name (shown on posts)</div>
-      <input class="linput" id="nameInput" type="text" placeholder="e.g. Alex"></div>
-    <button class="lbtn" onclick="doLogin()">Enter Briefing</button>
-    <div class="lerr" id="loginErr">Incorrect password.</div>
-    <div class="lhint">Shared access · one password for all readers</div>
+<div id="ls">
+  <div class="lb">
+    <div><div class="lb-logo"><span class="lb-sq"></span>BRIEFING</div>
+      <div class="lb-sub" style="margin-top:8px">Personal Intelligence Platform</div></div>
+    <div class="lf"><div class="ll">Password</div>
+      <input class="li" id="pwIn" type="password" placeholder="Enter password…"></div>
+    <div class="lf"><div class="ll">Your Name</div>
+      <input class="li" id="nmIn" type="text" placeholder="e.g. Alex"></div>
+    <button class="lb-btn" onclick="doLogin()">Enter Briefing</button>
+    <div class="le" id="lErr">Incorrect password.</div>
+    <div class="lb-hint">Shared access · one password for all readers</div>
   </div>
 </div>
 
@@ -254,148 +327,143 @@ body{background:var(--off);color:var(--text);font-family:'Georgia',serif;height:
   <div class="logo"><span class="logo-sq"></span>BRIEFING</div>
   <div class="hdr-r">
     <span class="hdr-clock" id="clock">—</span>
-    <span class="hdr-info" id="hdrInfo">—</span>
-    <span class="hdr-info" id="hdrUser" style="color:rgba(255,255,255,.5)"></span>
-    <button class="logout-btn" onclick="doLogout()">Sign out</button>
+    <span class="hdr-count" id="hdrInfo">—</span>
+    <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle dark mode">🌙</button>
+    <div class="hdr-user">
+      <div class="avatar" id="avatarEl">?</div>
+      <span id="hdrUser">—</span>
+      <button class="signout-btn" onclick="doLogout()">Sign out</button>
+    </div>
   </div>
 </header>
 
-<div class="progress"><div class="prog-bar" id="prog"></div></div>
+<div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
 
-<div class="toolbar">
-  <button class="f-btn on" data-f="all">All</button>
-  <div class="tb-sep"></div>
-  <button class="f-btn" data-f="Americas">Americas</button>
-  <button class="f-btn" data-f="Europe">Europe</button>
-  <button class="f-btn" data-f="AsiaPac">Asia-Pacific</button>
-  <button class="f-btn" data-f="MiddleEast">Middle East</button>
-  <div class="tb-sep"></div>
-  <button class="f-btn" data-f="SEA">SEA</button>
-  <button class="f-btn" data-f="ASEAN">ASEAN</button>
-  <button class="f-btn" data-f="Official">Official</button>
-  <div class="tb-sep"></div>
-  <button class="f-btn" data-f="Board">💬 Board</button>
-  <div class="tb-r">
-    <input class="search" id="search" placeholder="Search…" type="text">
-    <button class="refresh" id="refreshBtn"><span class="spi">↻</span> Refresh</button>
+<!-- NAV -->
+<nav class="nav">
+  <button class="nb on" data-f="all">All</button>
+  <div class="nav-sep"></div>
+  <button class="nb" data-f="SEA">🌏 Southeast Asia</button>
+  <button class="nb" data-f="Major">Major Powers</button>
+  <div class="nav-sep"></div>
+  <button class="nb" data-f="ASEAN">ASEAN</button>
+  <button class="nb" data-f="Official">🏛 Official</button>
+  <div class="nav-sep"></div>
+  <button class="nb board-nb" data-f="Board">💬 Board</button>
+  <div class="nav-r">
+    <input class="srch" id="srch" placeholder="Search headlines…" type="text">
+    <button class="rfr" id="rfrBtn"><span class="spi">↻</span> Refresh</button>
   </div>
-</div>
+</nav>
 
-<div class="app-body">
-  <aside class="sidebar" id="sidebar"></aside>
-  <div class="feed">
-    <div class="banner b-warn" id="errBanner"></div>
+<!-- APP BODY -->
+<div class="app">
+  <aside class="sb" id="sb"></aside>
+  <div class="feed" id="feedWrap">
+    <div class="banner b-info" id="infoBanner" style="display:none;margin:.7rem 1.2rem 0">
+      <span id="infoBannerText"></span>
+      <span class="banner-close" onclick="closeBanner('infoBanner')">✕</span>
+    </div>
     <div class="feed-inner" id="feed">
-      <div class="empty"><span class="ei">◈</span>Initializing…</div>
+      <div class="empty"><span class="ei">◈</span>Initializing feeds…</div>
     </div>
   </div>
 </div>
 
-<div class="statusbar">
+<!-- STATUS BAR -->
+<div class="status-bar">
   <span id="statusL">—</span>
-  <span class="status-r">● BRIEFING</span>
+  <div class="status-r">
+    <div class="status-live"><div class="live-dot"></div><span>LIVE</span></div>
+    <span class="next-refresh" id="nextRefresh">—</span>
+  </div>
 </div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
 
 <script>
 // ── CONFIG ────────────────────────────────────────────────────
-const ACCESS_PASSWORD = 'briefing2025';
+const PASSWORD = 'briefing2025';
+const REFRESH_INTERVAL = 5 * 60 * 1000; // 5 minutes
 const TAGS = ['Tip','Insight','Exclusive','Analysis','General'];
 
-// ── SOURCES ───────────────────────────────────────────────────
-// region: Americas | Europe | AsiaPac | MiddleEast | SEA | ASEAN | Official
-// country: shown as chip, used for SEA tab filtering
-const SOURCES = [
-  // Americas
-  {id:'nyt',   region:'Americas', country:'USA',    lang:'en', urls:['https://rss.nytimes.com/services/xml/rss/nyt/World.xml']},
-  {id:'wapo',  region:'Americas', country:'USA',    lang:'en', urls:['https://feeds.washingtonpost.com/rss/world']},
-  {id:'ap',    region:'Americas', country:'USA',    lang:'en', urls:['https://rsshub.app/apnews/topics/apf-topnews']},
-  {id:'wsj',   region:'Americas', country:'USA',    lang:'en', urls:['https://feeds.content.dowjones.io/public/rss/mw_topstories']},
-  {id:'bloomberg',region:'Americas',country:'USA',  lang:'en', urls:['https://feeds.bloomberg.com/markets/news.rss']},
-  {id:'globemail',region:'Americas',country:'Canada',lang:'en',urls:['https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/canada/']},
-  {id:'folha', region:'Americas', country:'Brazil', lang:'pt', urls:['https://feeds.folha.uol.com.br/mundo/rss091.xml']},
-  // Europe
-  {id:'guardian',region:'Europe', country:'UK',     lang:'en', urls:['https://www.theguardian.com/world/rss']},
-  {id:'bbc',   region:'Europe',   country:'UK',     lang:'en', urls:['https://feeds.bbci.co.uk/news/world/rss.xml']},
-  {id:'ft',    region:'Europe',   country:'UK',     lang:'en', urls:['https://www.ft.com/rss/home']},
-  {id:'lemonde',region:'Europe',  country:'France', lang:'fr', urls:['https://www.lemonde.fr/rss/une.xml']},
-  {id:'dw',    region:'Europe',   country:'Germany',lang:'de', urls:['https://rss.dw.com/rdf/rss-de-all']},
-  {id:'spiegel',region:'Europe',  country:'Germany',lang:'de', urls:['https://www.spiegel.de/schlagzeilen/index.rss']},
-  {id:'elpais',region:'Europe',   country:'Spain',  lang:'es', urls:['https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada']},
-  {id:'repubblica',region:'Europe',country:'Italy', lang:'it', urls:['https://www.repubblica.it/rss/homepage/rss2.0.xml']},
-  {id:'rtintl',region:'Europe',   country:'Russia', lang:'en', urls:['https://www.rt.com/rss/news/']},
-  // Asia-Pacific
-  {id:'reuters',region:'AsiaPac', country:'Global', lang:'en', urls:['https://feeds.reuters.com/reuters/topNews']},
-  {id:'nikkei',region:'AsiaPac',  country:'Japan',  lang:'en', urls:['https://asia.nikkei.com/rss/feed/nar']},
-  {id:'scmp',  region:'AsiaPac',  country:'HK',     lang:'en', urls:['https://www.scmp.com/rss/91/feed']},
-  {id:'thehindu',region:'AsiaPac',country:'India',  lang:'en', urls:['https://www.thehindu.com/feeder/default.rss']},
-  {id:'koreatimes',region:'AsiaPac',country:'Korea',lang:'en', urls:['https://www.koreatimes.co.kr/www/rss/rss.xml']},
-  {id:'abc-au',region:'AsiaPac',  country:'Australia',lang:'en',urls:['https://www.abc.net.au/news/feed/1234/rss.xml']},
-  // Middle East
-  {id:'aljaz', region:'MiddleEast',country:'Qatar', lang:'en', urls:['https://www.aljazeera.com/xml/rss/all.xml']},
-  {id:'arabnews',region:'MiddleEast',country:'Saudi',lang:'en',urls:['https://www.arabnews.com/rss.xml']},
-  {id:'haaretz',region:'MiddleEast',country:'Israel',lang:'en',urls:['https://www.haaretz.com/cmlink/1.263335']},
-  {id:'tehrantimes',region:'MiddleEast',country:'Iran',lang:'en',urls:['https://www.tehrantimes.com/rss']},
-  // SEA — Thailand
-  {id:'bkpost',  region:'SEA', country:'Thailand',   lang:'en', urls:['https://www.bangkokpost.com/rss/data/topstories.xml']},
-  {id:'nationth',region:'SEA', country:'Thailand',   lang:'en', urls:['https://www.nationthailand.com/rss']},
-  {id:'thairath',region:'SEA', country:'Thailand',   lang:'th', urls:['https://www.thairath.co.th/rss/news.xml']},
-  {id:'matichon',region:'SEA', country:'Thailand',   lang:'th', urls:['https://www.matichon.co.th/feed']},
-  {id:'prachachat',region:'SEA',country:'Thailand',  lang:'th', urls:['https://www.prachachat.net/feed']},
-  {id:'khaosod',region:'SEA',  country:'Thailand',   lang:'th', urls:['https://www.khaosod.co.th/feed']},
-  {id:'bangkokbiznews',region:'SEA',  country:'Thailand',   lang:'th', urls:['https://www.bangkokbiznews.com/feed']},
-  // SEA — Singapore
-  {id:'st',      region:'SEA', country:'Singapore',  lang:'en', urls:['https://www.straitstimes.com/rss/world']},
-  {id:'cna',     region:'SEA', country:'Singapore',  lang:'en', urls:['https://www.channelnewsasia.com/rssfeeds/8395986']},
-  {id:'todaysg', region:'SEA', country:'Singapore',  lang:'en', urls:['https://www.todayonline.com/feed']},
-  // SEA — Indonesia
-  {id:'jakarta', region:'SEA', country:'Indonesia',  lang:'en', urls:['https://www.thejakartapost.com/feed']},
-  {id:'kompas',  region:'SEA', country:'Indonesia',  lang:'id', urls:['https://rss.kompas.com/asset/rss/breaking-news.xml']},
-  {id:'tempo',   region:'SEA', country:'Indonesia',  lang:'id', urls:['https://www.tempo.co/rss/terkini']},
-  {id:'detik',   region:'SEA', country:'Indonesia',  lang:'id', urls:['https://rss.detik.com/index.php/detikcom']},
-  // SEA — Vietnam
-  {id:'vnexpress',region:'SEA',country:'Vietnam',    lang:'en', urls:['https://e.vnexpress.net/rss/news.rss']},
-  {id:'tuoitre', region:'SEA', country:'Vietnam',    lang:'vi', urls:['https://tuoitre.vn/rss/tin-moi-nhat.rss']},
-  {id:'nhandan', region:'SEA', country:'Vietnam',    lang:'vi', urls:['https://nhandan.vn/rss/tin-moi-nhat.rss']},
-  // SEA — Malaysia
-  {id:'fmt',     region:'SEA', country:'Malaysia',   lang:'en', urls:['https://www.freemalaysiatoday.com/feed/']},
-  {id:'mkini',   region:'SEA', country:'Malaysia',   lang:'en', urls:['https://www.malaysiakini.com/rss']},
-  {id:'bharian', region:'SEA', country:'Malaysia',   lang:'ms', urls:['https://www.bharian.com.my/rss']},
-  // SEA — Philippines
-  {id:'inquirer',region:'SEA', country:'Philippines',lang:'en', urls:['https://www.inquirer.net/feed']},
-  {id:'mb',      region:'SEA', country:'Philippines',lang:'en', urls:['https://mb.com.ph/feed']},
-  {id:'rappler', region:'SEA', country:'Philippines',lang:'en', urls:['https://www.rappler.com/feed/']},
-  // SEA — Cambodia
-  {id:'pnp',     region:'SEA', country:'Cambodia',   lang:'en', urls:['https://www.phnompenhpost.com/rss.xml']},
-  {id:'khmert',  region:'SEA', country:'Cambodia',   lang:'en', urls:['https://www.khmertimeskh.com/feed/']},
-  // SEA — Myanmar
-  {id:'irrawaddy',region:'SEA',country:'Myanmar',    lang:'en', urls:['https://www.irrawaddy.com/feed']},
-  {id:'mmtimes', region:'SEA', country:'Myanmar',    lang:'en', urls:['https://www.mmtimes.com/feed']},
-  // SEA — Laos
-  {id:'laotian', region:'SEA', country:'Laos',       lang:'en', urls:['https://laotiantimes.com/feed/']},
-  // SEA — Brunei
-  {id:'borbul',  region:'SEA', country:'Brunei',     lang:'en', urls:['https://borneobulletin.com.bn/feed/']},
-  // SEA — Timor-Leste
-  {id:'tatoli',  region:'SEA', country:'Timor-Leste',lang:'en', urls:['https://tatoli.tl/feed/']},
-  // ASEAN
-  {id:'aseanpost',region:'ASEAN',  country:'ASEAN',  lang:'en', urls:['https://theaseanpost.com/feed']},
-  {id:'aseanbrf', region:'ASEAN',  country:'ASEAN',  lang:'en', urls:['https://www.aseanbriefing.com/news/feed/']},
-  {id:'aseantoday',region:'ASEAN', country:'ASEAN',  lang:'en', urls:['https://www.aseantoday.com/feed/']},
-  // Official
-  {id:'mfa-th',   region:'Official', country:'Thailand', lang:'en', urls:['https://www.mfa.go.th/en/rss']},
-  {id:'pmo-th',   region:'Official', country:'Thailand', lang:'th', urls:['https://www.thaigov.go.th/news/rss']},
-  {id:'bot-th',   region:'Official', country:'Thailand', lang:'th', urls:['https://www.bot.or.th/en/rss']},
-  {id:'asean-sec',region:'Official', country:'ASEAN',    lang:'en', urls:['https://asean.org/feed/']},
-  {id:'state',    region:'Official', country:'USA',       lang:'en', urls:['https://feeds.state.gov/State/WhatsNew']},
-  {id:'whouse',   region:'Official', country:'USA',       lang:'en', urls:['https://www.whitehouse.gov/feed/']},
-  {id:'mfa-sg',   region:'Official', country:'Singapore', lang:'en', urls:['https://www.mfa.gov.sg/Newsroom/RSS-Feed']},
-  {id:'mofa-vn',  region:'Official', country:'Vietnam',   lang:'en', urls:['https://www.mofa.gov.vn/en/rss']},
-  {id:'mofa-id',  region:'Official', country:'Indonesia', lang:'en', urls:['https://kemlu.go.id/feed']},
-];
-
-// Flag lookup
-const FLAGS={Thailand:'🇹🇭',Singapore:'🇸🇬',Indonesia:'🇮🇩',Vietnam:'🇻🇳',Malaysia:'🇲🇾',Philippines:'🇵🇭',Cambodia:'🇰🇭',Myanmar:'🇲🇲',Laos:'🇱🇦',Brunei:'🇧🇳','Timor-Leste':'🇹🇱',ASEAN:'🌏',USA:'🇺🇸',UK:'🇬🇧',France:'🇫🇷',Germany:'🇩🇪',Japan:'🇯🇵',India:'🇮🇳',Korea:'🇰🇷',China:'🇨🇳',Australia:'🇦🇺',Canada:'🇨🇦',Brazil:'🇧🇷',Spain:'🇪🇸',Italy:'🇮🇹',Russia:'🇷🇺',HK:'🇭🇰',Qatar:'🇶🇦',Saudi:'🇸🇦',Israel:'🇮🇱',Iran:'🇮🇷',Global:'🌐'};
+const FLAGS={
+  Thailand:'🇹🇭',Singapore:'🇸🇬',Indonesia:'🇮🇩',Vietnam:'🇻🇳',Malaysia:'🇲🇾',
+  Philippines:'🇵🇭',Cambodia:'🇰🇭',Myanmar:'🇲🇲',Laos:'🇱🇦',Brunei:'🇧🇳',
+  'Timor-Leste':'🇹🇱',USA:'🇺🇸',China:'🇨🇳',Russia:'🇷🇺',Japan:'🇯🇵',ASEAN:'🌏'
+};
 
 const SEA_COUNTRIES=['Thailand','Singapore','Indonesia','Vietnam','Malaysia','Philippines','Cambodia','Myanmar','Laos','Brunei','Timor-Leste'];
+const MAJOR_COUNTRIES=['USA','China','Russia','Japan'];
+
+const SOURCES=[
+  // Thailand
+  {id:'bkpost',    geo:'Thailand', group:'SEA', lang:'en', urls:['https://www.bangkokpost.com/rss/data/topstories.xml']},
+  {id:'nationth',  geo:'Thailand', group:'SEA', lang:'en', urls:['https://www.nationthailand.com/rss']},
+  {id:'bkkbiznews',geo:'Thailand', group:'SEA', lang:'th', urls:['https://www.bangkokbiznews.com/feed','https://www.bangkokbiznews.com/rss']},
+  {id:'thairath',  geo:'Thailand', group:'SEA', lang:'th', urls:['https://www.thairath.co.th/rss/news.xml']},
+  {id:'matichon',  geo:'Thailand', group:'SEA', lang:'th', urls:['https://www.matichon.co.th/feed']},
+  {id:'prachachat',geo:'Thailand', group:'SEA', lang:'th', urls:['https://www.prachachat.net/feed']},
+  {id:'khaosod',   geo:'Thailand', group:'SEA', lang:'th', urls:['https://www.khaosod.co.th/feed']},
+  // Singapore
+  {id:'st',        geo:'Singapore',group:'SEA', lang:'en', urls:['https://www.straitstimes.com/singapore/rss']},
+  {id:'cna',       geo:'Singapore',group:'SEA', lang:'en', urls:['https://www.channelnewsasia.com/rssfeeds/8395986']},
+  // Indonesia
+  {id:'jakarta',   geo:'Indonesia',group:'SEA', lang:'en', urls:['https://www.thejakartapost.com/feed']},
+  {id:'kompas',    geo:'Indonesia',group:'SEA', lang:'id', urls:['https://rss.kompas.com/asset/rss/breaking-news.xml']},
+  {id:'tempo',     geo:'Indonesia',group:'SEA', lang:'id', urls:['https://www.tempo.co/rss/terkini']},
+  // Vietnam
+  {id:'vnexpress', geo:'Vietnam',  group:'SEA', lang:'en', urls:['https://e.vnexpress.net/rss/news.rss']},
+  {id:'tuoitre',   geo:'Vietnam',  group:'SEA', lang:'vi', urls:['https://tuoitre.vn/rss/tin-moi-nhat.rss']},
+  // Malaysia
+  {id:'fmt',       geo:'Malaysia', group:'SEA', lang:'en', urls:['https://www.freemalaysiatoday.com/feed/']},
+  {id:'mkini',     geo:'Malaysia', group:'SEA', lang:'en', urls:['https://www.malaysiakini.com/rss']},
+  {id:'bharian',   geo:'Malaysia', group:'SEA', lang:'ms', urls:['https://www.bharian.com.my/rss']},
+  // Philippines
+  {id:'inquirer',  geo:'Philippines',group:'SEA',lang:'en',urls:['https://www.inquirer.net/feed']},
+  {id:'rappler',   geo:'Philippines',group:'SEA',lang:'en',urls:['https://www.rappler.com/feed/']},
+  // Cambodia
+  {id:'pnp',       geo:'Cambodia', group:'SEA', lang:'en', urls:['https://www.phnompenhpost.com/rss.xml']},
+  {id:'khmert',    geo:'Cambodia', group:'SEA', lang:'en', urls:['https://www.khmertimeskh.com/feed/']},
+  // Myanmar
+  {id:'irrawaddy', geo:'Myanmar',  group:'SEA', lang:'en', urls:['https://www.irrawaddy.com/feed']},
+  {id:'mmtimes',   geo:'Myanmar',  group:'SEA', lang:'en', urls:['https://www.mmtimes.com/feed']},
+  // Laos
+  {id:'laotian',   geo:'Laos',     group:'SEA', lang:'en', urls:['https://laotiantimes.com/feed/']},
+  // Brunei
+  {id:'borbul',    geo:'Brunei',   group:'SEA', lang:'en', urls:['https://borneobulletin.com.bn/feed/']},
+  // Timor-Leste
+  {id:'tatoli',    geo:'Timor-Leste',group:'SEA',lang:'en',urls:['https://tatoli.tl/feed/']},
+  // USA
+  {id:'nyt',       geo:'USA',      group:'Major',lang:'en', urls:['https://rss.nytimes.com/services/xml/rss/nyt/US.xml']},
+  {id:'wapo',      geo:'USA',      group:'Major',lang:'en', urls:['https://feeds.washingtonpost.com/rss/national']},
+  {id:'wsj',       geo:'USA',      group:'Major',lang:'en', urls:['https://feeds.content.dowjones.io/public/rss/mw_topstories']},
+  // China
+  {id:'scmp',      geo:'China',    group:'Major',lang:'en', urls:['https://www.scmp.com/rss/2/feed']},
+  {id:'sixthtone', geo:'China',    group:'Major',lang:'en', urls:['https://www.sixthtone.com/rss']},
+  // Russia
+  {id:'themoscow', geo:'Russia',   group:'Major',lang:'en', urls:['https://www.themoscowtimes.com/rss/news']},
+  {id:'rtintl',    geo:'Russia',   group:'Major',lang:'en', urls:['https://www.rt.com/rss/news/']},
+  // Japan
+  {id:'japantimes',geo:'Japan',    group:'Major',lang:'en', urls:['https://www.japantimes.co.jp/feed/']},
+  {id:'nikkei',    geo:'Japan',    group:'Major',lang:'en', urls:['https://asia.nikkei.com/rss/feed/nar']},
+  // ASEAN
+  {id:'aseanpost', geo:'ASEAN',    group:'ASEAN',lang:'en', urls:['https://theaseanpost.com/feed']},
+  {id:'aseanbrf',  geo:'ASEAN',    group:'ASEAN',lang:'en', urls:['https://www.aseanbriefing.com/news/feed/']},
+  {id:'aseantoday',geo:'ASEAN',    group:'ASEAN',lang:'en', urls:['https://www.aseantoday.com/feed/']},
+  // Official — Thailand
+  {id:'mfa-th',    geo:'Thailand', group:'Official',sub:'Thailand',lang:'en', urls:['https://www.mfa.go.th/en/rss']},
+  {id:'pmo-th',    geo:'Thailand', group:'Official',sub:'Thailand',lang:'th', urls:['https://www.thaigov.go.th/news/rss']},
+  {id:'bot-th',    geo:'Thailand', group:'Official',sub:'Thailand',lang:'th', urls:['https://www.bot.or.th/en/rss']},
+  // Official — ASEAN
+  {id:'asean-sec', geo:'ASEAN',    group:'Official',sub:'ASEAN',  lang:'en', urls:['https://asean.org/feed/']},
+  // Official — USA
+  {id:'state',     geo:'USA',      group:'Official',sub:'USA',    lang:'en', urls:['https://feeds.state.gov/State/WhatsNew']},
+  {id:'whouse',    geo:'USA',      group:'Official',sub:'USA',    lang:'en', urls:['https://www.whitehouse.gov/feed/']},
+  // Official — Singapore
+  {id:'mfa-sg',    geo:'Singapore',group:'Official',sub:'Singapore',lang:'en',urls:['https://www.mfa.gov.sg/Newsroom/RSS-Feed']},
+];
 
 const ASEAN_DOCS=[
   {title:'ASEAN Summit Statements & Communiqués',url:'https://asean.org/asean/asean-summit/',icon:'📋',desc:'Official summit declarations and joint communiqués'},
@@ -414,446 +482,544 @@ const PROXIES=[
   u=>`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
   u=>`https://corsproxy.io/?${encodeURIComponent(u)}`,
   u=>`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`,
-  u=>`https://thingproxy.freeboard.io/fetch/${u}`,
 ];
 
 // ── STATE ─────────────────────────────────────────────────────
-let articles=[], sourceStatus={}, loadedCount=0;
-let activeFilter='all', activeCountry=null, activeOfficialCountry=null, activeBoardTag=null;
-let query='', currentUser='Reader';
-let threads=[], showPostForm=false, newPostTag='General', openThreadId=null;
+let articles=[], srcStatus={}, loadedCount=0;
+let activeTab='all', query='', currentUser='Reader';
+let threads=[], showPF=false, newTag='General', openTid=null, activeBTag=null;
+let refreshTimer=null, tickerTimer=null, nextRefreshAt=0;
+let knownIds=new Set();
+let isDark=false;
 
 // ── AUTH ──────────────────────────────────────────────────────
 function doLogin(){
-  const pw=document.getElementById('pwInput').value.trim();
-  const name=document.getElementById('nameInput').value.trim()||'Reader';
-  if(pw===ACCESS_PASSWORD){
-    currentUser=name;
-    document.getElementById('loginScreen').style.display='none';
-    document.getElementById('hdrUser').textContent=name;
-    loadThreads();loadAll();
-  } else {
-    document.getElementById('loginErr').classList.add('show');
-    document.getElementById('pwInput').value='';
-    document.getElementById('pwInput').focus();
+  const pw=document.getElementById('pwIn').value.trim();
+  const nm=(document.getElementById('nmIn').value.trim())||'Reader';
+  if(pw===PASSWORD){
+    currentUser=nm;
+    document.getElementById('ls').style.display='none';
+    document.getElementById('hdrUser').textContent=nm;
+    document.getElementById('avatarEl').textContent=nm[0].toUpperCase();
+    loadThreads();
+    loadAll();
+    startAutoRefresh();
+  }else{
+    document.getElementById('lErr').classList.add('show');
+    document.getElementById('pwIn').value='';
+    document.getElementById('pwIn').focus();
   }
 }
 function doLogout(){
-  document.getElementById('loginScreen').style.display='flex';
-  document.getElementById('loginErr').classList.remove('show');
+  document.getElementById('ls').style.display='flex';
+  document.getElementById('lErr').classList.remove('show');
+  clearInterval(refreshTimer);
 }
-document.getElementById('pwInput').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('nameInput').focus();});
-document.getElementById('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+document.getElementById('pwIn').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('nmIn').focus();});
+document.getElementById('nmIn').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
 
-// ── THREADS (localStorage) ────────────────────────────────────
+// ── DARK MODE ─────────────────────────────────────────────────
+function toggleTheme(){
+  isDark=!isDark;
+  document.documentElement.setAttribute('data-theme',isDark?'dark':'light');
+  document.getElementById('themeBtn').textContent=isDark?'☀️':'🌙';
+  try{localStorage.setItem('briefing_theme',isDark?'dark':'light');}catch{}
+}
+try{if(localStorage.getItem('briefing_theme')==='dark'){isDark=true;document.documentElement.setAttribute('data-theme','dark');document.getElementById('themeBtn').textContent='☀️';}}catch{}
+
+// ── THREADS ───────────────────────────────────────────────────
 function loadThreads(){try{threads=JSON.parse(localStorage.getItem('briefing_threads')||'[]');}catch{threads=[];}}
 function saveThreads(){try{localStorage.setItem('briefing_threads',JSON.stringify(threads));}catch{}}
+function newThread(title,body,url,tag,poster){const t={id:'t_'+Date.now(),title,body,url,tag,poster,ts:new Date().toISOString(),replies:[]};threads.unshift(t);saveThreads();}
+function addReply(tid,body,poster){const t=threads.find(x=>x.id===tid);if(!t)return;t.replies.push({id:'r_'+Date.now(),body,poster,ts:new Date().toISOString()});saveThreads();}
 
-function createThread(title,body,url,tag,poster){
-  const t={id:'t_'+Date.now(),title,body,url,tag,poster,ts:new Date().toISOString(),replies:[]};
-  threads.unshift(t);saveThreads();return t;
+// ── CLOCK & AUTO-REFRESH ──────────────────────────────────────
+function tick(){
+  document.getElementById('clock').textContent=new Date().toUTCString().slice(5,22)+' UTC';
+  // countdown
+  if(nextRefreshAt>0){
+    const sec=Math.max(0,Math.ceil((nextRefreshAt-Date.now())/1000));
+    const m=Math.floor(sec/60), s=sec%60;
+    document.getElementById('nextRefresh').textContent=`Next refresh ${m}:${String(s).padStart(2,'0')}`;
+  }
 }
-function addReply(threadId,body,poster){
-  const t=threads.find(x=>x.id===threadId);
-  if(!t)return;
-  t.replies.push({id:'r_'+Date.now(),body,poster,ts:new Date().toISOString()});
-  saveThreads();
-}
-function deleteThread(id){threads=threads.filter(t=>t.id!==id);saveThreads();}
-function deleteReply(threadId,replyId){
-  const t=threads.find(x=>x.id===threadId);
-  if(t)t.replies=t.replies.filter(r=>r.id!==replyId);
-  saveThreads();
-}
-
-// ── CLOCK ──────────────────────────────────────────────────────
-function tick(){document.getElementById('clock').textContent=new Date().toUTCString().slice(5,22)+' UTC';}
 setInterval(tick,1000);tick();
+
+function startAutoRefresh(){
+  clearInterval(refreshTimer);
+  nextRefreshAt=Date.now()+REFRESH_INTERVAL;
+  refreshTimer=setInterval(()=>{
+    loadAll(true); // silent refresh
+    nextRefreshAt=Date.now()+REFRESH_INTERVAL;
+  },REFRESH_INTERVAL);
+}
 
 // ── HELPERS ───────────────────────────────────────────────────
 function strip(h){const d=document.createElement('div');d.innerHTML=h||'';return(d.textContent||'').replace(/\s+/g,' ').trim();}
-function ago(s){if(!s)return'—';try{const m=Math.floor((Date.now()-new Date(s))/60000);if(m<1)return'now';if(m<60)return m+'m';if(m<1440)return Math.floor(m/60)+'h';return Math.floor(m/1440)+'d';}catch{return'—'}}
-function fmtDate(s){try{return new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}catch{return'—'}}
-function flag(c){return FLAGS[c]||''}
 
-// ── FETCH & PARSE ──────────────────────────────────────────────
-async function fetchText(url){
-  for(const p of PROXIES){try{const r=await fetch(p(url),{signal:AbortSignal.timeout(9000)});if(!r.ok)continue;const t=await r.text();if(t.length>200)return t;}catch{continue}}
-  throw new Error('failed');
+function fmtTime(s){
+  if(!s)return{ago:'—',full:'',ts:0};
+  try{
+    const d=new Date(s);
+    const ts=d.getTime();
+    const diff=Math.floor((Date.now()-ts)/60000);
+    let ago;
+    if(diff<1)ago='Just now';
+    else if(diff<60)ago=diff+'m ago';
+    else if(diff<1440)ago=Math.floor(diff/60)+'h ago';
+    else if(diff<10080)ago=Math.floor(diff/1440)+'d ago';
+    else ago=d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    const full=d.toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    return{ago,full,ts};
+  }catch{return{ago:'—',full:'',ts:0};}
 }
-function extractImage(node){
-  const mc=node.querySelector('content[url]');if(mc){const u=mc.getAttribute('url');if(u&&/\.(jpg|jpeg|png|webp)/i.test(u))return u;}
-  const mt=node.querySelector('thumbnail[url]');if(mt){const u=mt.getAttribute('url');if(u)return u;}
-  const enc=node.querySelector('enclosure[type^="image"]');if(enc){const u=enc.getAttribute('url');if(u)return u;}
-  const desc=node.querySelector('description,summary,content')?.textContent||'';
+
+function toast(msg,duration=2500){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),duration);
+}
+
+function closeBanner(id){document.getElementById(id).style.display='none';}
+
+// ── FETCH ─────────────────────────────────────────────────────
+async function fetchText(url){
+  for(const p of PROXIES){
+    try{
+      const r=await fetch(p(url),{signal:AbortSignal.timeout(9000)});
+      if(!r.ok)continue;
+      const t=await r.text();
+      if(t.length>200&&!t.includes('<html')&&t.includes('<'))return t;
+      if(t.length>200)return t;
+    }catch{continue}
+  }
+  throw new Error('all proxies failed');
+}
+
+function extractImg(n){
+  const attrs=['content[url]','thumbnail[url]'];
+  for(const a of attrs){const el=n.querySelector(a);if(el){const u=el.getAttribute('url');if(u&&/\.(jpg|jpeg|png|webp)/i.test(u))return u;}}
+  const enc=n.querySelector('enclosure[type^="image"]');if(enc){const u=enc.getAttribute('url');if(u)return u;}
+  const desc=n.querySelector('description,summary,content')?.textContent||'';
   const m=desc.match(/<img[^>]+src=["']([^"']+\.(jpg|jpeg|png|webp)[^"']*)["']/i);
   return m?m[1]:null;
 }
+
 function parseXml(text,src){
   const xml=new DOMParser().parseFromString(text,'application/xml');
   if(xml.querySelector('parsererror'))throw new Error('bad xml');
-  return[...xml.querySelectorAll('item,entry')].slice(0,12).map((n,i)=>{
+  return[...xml.querySelectorAll('item,entry')].slice(0,15).map((n,i)=>{
     const g=t=>n.querySelector(t)?.textContent?.trim()||'';
     const ga=(t,a)=>n.querySelector(t)?.getAttribute(a)||'';
-    return{id:src.id+'_'+i,srcId:src.id,region:src.region,country:src.country,lang:src.lang,
-      title:strip(g('title')).slice(0,220)||'—',
-      summary:strip(g('description')||g('summary')||g('content')).replace(/\[.*?\]/g,'').slice(0,380),
+    const pubRaw=g('pubDate')||g('published')||g('updated')||'';
+    return{
+      id:src.id+'_'+i,
+      srcId:src.id,geo:src.geo,group:src.group,sub:src.sub||null,lang:src.lang,
+      title:strip(g('title')).slice(0,240)||'—',
+      summary:strip(g('description')||g('summary')||g('content')).replace(/\[.*?\]/g,'').slice(0,420),
       link:g('link')||ga('link','href')||'#',
-      pubDate:g('pubDate')||g('published')||g('updated')||'',
-      image:extractImage(n),
-      translated:false,translating:false,translatedTitle:null,translatedSummary:null,
-      needsTranslation:src.lang!=='en',
+      pubRaw,
+      image:extractImg(n),
+      translated:false,translating:false,tTitle:null,tSummary:null,
+      needsTr:src.lang!=='en',
+      isNew:false,
     };
   });
 }
+
 async function fetchSource(src){
-  for(const url of src.urls){try{const t=await fetchText(url);const items=parseXml(t,src);if(items.length)return items;}catch{continue}}
+  for(const url of src.urls){
+    try{const t=await fetchText(url);const items=parseXml(t,src);if(items.length)return items;}
+    catch{continue}
+  }
   return[];
 }
 
 // ── LOAD ──────────────────────────────────────────────────────
-async function loadAll(){
-  articles=[];sourceStatus={};loadedCount=0;
-  SOURCES.forEach(s=>sourceStatus[s.id]='loading');
-  document.getElementById('refreshBtn').classList.add('refreshing');
-  document.getElementById('errBanner').classList.remove('show');
-  renderSidebar();renderFeed();
+async function loadAll(silent=false){
+  const prevIds=new Set(articles.map(a=>a.id));
+  const newArticles=[];
+  srcStatus={};loadedCount=0;
+
+  if(!silent){
+    articles=[];knownIds=new Set();
+    document.getElementById('rfrBtn').classList.add('refreshing');
+    document.getElementById('prog').style.width='0%';
+    renderSidebar();renderFeed();
+  }else{
+    document.getElementById('rfrBtn').classList.add('refreshing');
+  }
+
   let done=0;
   await Promise.allSettled(SOURCES.map(async src=>{
-    try{const items=await fetchSource(src);items.forEach(a=>articles.push(a));sourceStatus[src.id]=items.length;if(items.length)loadedCount++;}
-    catch{sourceStatus[src.id]='err';}
+    try{
+      const items=await fetchSource(src);
+      items.forEach(a=>{
+        if(!prevIds.has(a.id)){a.isNew=true;newArticles.push(a);}
+        if(!silent)articles.push(a);
+        else if(!prevIds.has(a.id))articles.push(a);
+      });
+      srcStatus[src.id]=items.length;
+      if(items.length)loadedCount++;
+    }catch{srcStatus[src.id]='err';}
     done++;
-    document.getElementById('prog').style.width=Math.round(done/SOURCES.length*100)+'%';
-    articles.sort((a,b)=>new Date(b.pubDate)-new Date(a.pubDate));
+    if(!silent)document.getElementById('prog').style.width=Math.round(done/SOURCES.length*100)+'%';
+    articles.sort((a,b)=>fmtTime(b.pubRaw).ts-fmtTime(a.pubRaw).ts);
     document.getElementById('hdrInfo').textContent=articles.length+' stories';
-    document.getElementById('statusL').textContent=`${articles.length} articles · ${loadedCount}/${SOURCES.length} sources · loading…`;
-    renderSidebar();renderFeed();
+    document.getElementById('statusL').textContent=`${articles.length} articles · ${loadedCount}/${SOURCES.length} sources`;
+    if(!silent){renderSidebar();renderFeed();}
   }));
-  document.getElementById('refreshBtn').classList.remove('refreshing');
-  const errs=Object.values(sourceStatus).filter(v=>v==='err').length;
-  document.getElementById('statusL').textContent=`${articles.length} articles · ${loadedCount}/${SOURCES.length} sources · ${new Date().toLocaleTimeString()}`;
-  if(errs>0){
-    document.getElementById('errBanner').textContent=`ℹ ${errs} sources unavailable · ${loadedCount} loaded. Non-English articles translating in background.`;
-    document.getElementById('errBanner').classList.add('show');
+
+  document.getElementById('rfrBtn').classList.remove('refreshing');
+  document.getElementById('prog').style.width='100%';
+  setTimeout(()=>document.getElementById('prog').style.width='0%',600);
+
+  articles.sort((a,b)=>fmtTime(b.pubRaw).ts-fmtTime(a.pubRaw).ts);
+
+  if(silent&&newArticles.length>0){
+    toast(`↑ ${newArticles.length} new article${newArticles.length>1?'s':''}`);
+    document.getElementById('infoBannerText').textContent=`${newArticles.length} new article${newArticles.length>1?'s':''} loaded`;
+    document.getElementById('infoBanner').style.display='flex';
+    setTimeout(()=>document.getElementById('infoBanner').style.display='none',5000);
+    renderSidebar();renderFeed();
+  }else if(!silent){
+    renderSidebar();renderFeed();
   }
+
   autoTranslateBatch();
 }
 
 // ── AI TRANSLATION ────────────────────────────────────────────
+// Uses Anthropic API via artifact proxy - no API key needed in file
 async function translateArticle(id,silent=false){
   const a=articles.find(x=>x.id===id);
   if(!a||a.translating||a.translated)return;
-  a.translating=true;if(!silent)renderFeed();
+  a.translating=true;
+  if(!silent)renderFeed();
   try{
-    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,
-        messages:[{role:'user',content:`Translate to English. If already English return unchanged.\nJSON only: {"title":"...","summary":"..."}\n\nHeadline: ${a.title}\nSummary: ${a.summary}`}]})});
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:600,
+        messages:[{
+          role:'user',
+          content:`You are a professional translator. Translate the headline and summary below into natural English. If already English, return unchanged.\n\nRespond with ONLY a JSON object in this exact format (no markdown, no explanation):\n{"title":"translated headline here","summary":"translated summary here"}\n\nHeadline: ${a.title}\nSummary: ${a.summary}`
+        }]
+      })
+    });
+    if(!res.ok)throw new Error('API '+res.status);
     const d=await res.json();
-    const p=JSON.parse((d.content?.[0]?.text||'').replace(/```json|```/g,'').trim());
-    a.translatedTitle=p.title||a.title;a.translatedSummary=p.summary||a.summary;a.translated=true;
-  }catch{a.translatedTitle=a.title;a.translatedSummary=a.summary;a.translated=true;}
-  a.translating=false;if(!silent)renderFeed();
+    const raw=(d.content?.[0]?.text||'').trim();
+    // Strip any markdown fences
+    const cleaned=raw.replace(/^```(?:json)?\s*/,'').replace(/\s*```$/,'').trim();
+    const p=JSON.parse(cleaned);
+    if(!p.title)throw new Error('bad response');
+    a.tTitle=p.title;
+    a.tSummary=p.summary||a.summary;
+    a.translated=true;
+  }catch(e){
+    // Fallback: mark as translated with original text so button disappears
+    a.tTitle=a.title;
+    a.tSummary=a.summary;
+    a.translated=true;
+  }
+  a.translating=false;
+  if(!silent)renderFeed();
 }
+
 async function autoTranslateBatch(){
-  const list=articles.filter(a=>a.needsTranslation&&!a.translated&&!a.translating).slice(0,50);
-  for(const a of list){await translateArticle(a.id,true);renderFeed();await new Promise(r=>setTimeout(r,280));}
+  // Translate up to 30 non-English articles silently in background
+  const list=articles.filter(a=>a.needsTr&&!a.translated&&!a.translating).slice(0,30);
+  for(const a of list){
+    await translateArticle(a.id,true);
+    renderFeed();
+    await new Promise(r=>setTimeout(r,300));
+  }
 }
-async function translateSection(region){
-  const list=articles.filter(a=>a.region===region&&!a.translated&&!a.translating&&a.needsTranslation);
-  for(const a of list){await translateArticle(a.id);await new Promise(r=>setTimeout(r,180));}
+
+async function translateCountry(geo){
+  const list=articles.filter(a=>a.geo===geo&&!a.translated&&!a.translating&&a.needsTr);
+  toast(`Translating ${list.length} articles…`);
+  for(const a of list){
+    await translateArticle(a.id,false);
+    await new Promise(r=>setTimeout(r,200));
+  }
 }
 
 // ── CARD ──────────────────────────────────────────────────────
-function card(a,featured=false){
-  const title=a.translatedTitle||a.title;
-  const sum=a.translatedSummary||a.summary;
+function mkCard(a,feat=false){
+  const title=a.tTitle||a.title;
+  const sum=a.tSummary||a.summary;
   const isTr=a.translating;
-  const needsTr=!a.translated&&!a.translating&&a.needsTranslation;
-  const f=flag(a.country);
-  const isOfficial=a.region==='Official';
+  const needsTr=!a.translated&&!a.translating&&a.needsTr;
+  const isGov=a.group==='Official';
+  const t=fmtTime(a.pubRaw);
+
   const chips=`<div class="card-chips">
-    ${f?`<span class="chip chip-region">${f} ${a.country}</span>`:`<span class="chip chip-region">${a.country}</span>`}
-    ${a.lang!=='en'?`<span class="chip chip-lang">${a.lang.toUpperCase()}</span>`:''}
-    ${a.translated&&a.needsTranslation?`<span class="chip chip-ai">AI·EN</span>`:''}
-    ${isOfficial?`<span class="chip chip-gov">Official</span>`:''}
+    ${a.lang!=='en'&&!a.translated?`<span class="chip chip-lang">${a.lang.toUpperCase()}</span>`:''}
+    ${a.translated&&a.needsTr?`<span class="chip chip-ai">AI·EN</span>`:''}
+    ${isGov?`<span class="chip chip-gov">Official</span>`:''}
+    ${a.isNew?`<span class="chip chip-new">New</span>`:''}
   </div>`;
-  const acts=`<div class="card-acts">
+
+  const foot=`<div class="card-foot">
+    <span class="card-ts">🕐 ${t.ago}<span class="card-ts-full">${t.full?'· '+t.full:''}</span></span>
     ${needsTr?`<button class="tr-btn" onclick="event.stopPropagation();translateArticle('${a.id}')">⟳ Translate</button>`:''}
+    ${isTr?`<button class="tr-btn" disabled>Translating…</button>`:''}
     <a class="src-lnk" href="${a.link}" target="_blank" onclick="event.stopPropagation()">↗ Source</a>
   </div>`;
-  const cls=`card${featured?' feat':''}${isOfficial?' gov-card':''}`;
-  if(featured&&a.image)return`<div class="${cls}" onclick="window.open('${a.link}','_blank')">
-    <img class="card-hero" src="${a.image}" alt="" onerror="this.style.display='none'" loading="lazy">
-    <div class="card-body"><div class="card-l">${chips}
+
+  const cls=`card${feat?' feat':''}${isGov?' gov':''}`;
+
+  if(feat&&a.image)return`<div class="${cls}" onclick="window.open('${a.link}','_blank')">
+    <img class="card-img" src="${a.image}" alt="" onerror="this.style.display='none'" loading="lazy">
+    <div class="card-body"><div>
+      ${chips}
       <div class="card-title ${isTr?'tr':''}">${isTr?'Translating…':title}</div>
-      ${sum&&!isTr?`<div class="card-sum">${sum.slice(0,180)}…</div>`:''}${acts}
-    </div><div class="card-time">${ago(a.pubDate)}</div></div></div>`;
+      ${sum&&!isTr?`<div class="card-sum">${sum.slice(0,200)}…</div>`:''}
+      ${foot}
+    </div><div class="card-meta"><span class="card-ago">${t.ago}</span><span class="card-date">${t.full.split(',')[0]||''}</span></div></div>
+  </div>`;
+
   const th=a.image?`<img class="card-thumb" src="${a.image}" alt="" onerror="this.style.display='none'" loading="lazy">`:'';
   return`<div class="${cls}" onclick="window.open('${a.link}','_blank')">
-    <div class="card-body ${a.image?'has-thumb':''}"><div class="card-l">${chips}
+    <div class="card-body ${a.image?'has-thumb':''}"><div>
+      ${chips}
       <div class="card-title ${isTr?'tr':''}">${isTr?'Translating…':title}</div>
-      ${sum&&!isTr?`<div class="card-sum">${sum.slice(0,145)}${sum.length>145?'…':''}</div>`:''}${acts}
-    </div>${th?`<div>${th}</div>`:''}</div></div>`;
+      ${sum&&!isTr?`<div class="card-sum">${sum.slice(0,155)}${sum.length>155?'…':''}</div>`:''}
+      ${foot}
+    </div>${th?`<div>${th}</div>`:''}</div>
+  </div>`;
 }
-function trBar(list,region){
-  const n=list.filter(a=>!a.translated&&!a.translating&&a.needsTranslation).length;
-  if(n<2)return'';
-  return`<div class="tr-bar"><span>⟳ ${n} non-English articles</span>
-    <button class="tr-btn" onclick="translateSection('${region}')">Translate all</button></div>`;
-}
-function featuredSection(list,region){
-  const f=list.slice(0,2),r=list.slice(2);
-  return trBar(list,region)+
-    (f.length?`<div class="grid-2">${f.map((a,i)=>card(a,i===0)).join('')}</div>`:'')+
-    r.map(a=>card(a)).join('');
-}
-function getList(region,country=null){
-  let list=articles.filter(a=>a.region===region);
-  if(country)list=list.filter(a=>a.country===country);
-  if(query){const q=query.toLowerCase();list=list.filter(a=>(a.translatedTitle||a.title).toLowerCase().includes(q)||a.country.toLowerCase().includes(q));}
-  return list;
+
+// ── COUNTRY SECTION ───────────────────────────────────────────
+function mkSec(geo,grp,style=''){
+  let list=articles.filter(a=>a.geo===geo&&a.group===grp);
+  if(grp==='Official')list=articles.filter(a=>a.geo===geo&&a.group==='Official');
+  if(query){const q=query.toLowerCase();list=list.filter(a=>(a.tTitle||a.title).toLowerCase().includes(q));}
+  if(!list.length)return'';
+  const untranslated=list.filter(a=>!a.translated&&!a.translating&&a.needsTr).length;
+  const trBtn=untranslated>1?`<button class="c-tr-btn" onclick="event.stopPropagation();translateCountry('${geo}')">⟳ Translate ${untranslated}</button>`:'';
+  const feat=list.slice(0,2),rest=list.slice(2);
+  return`<div class="c-sec">
+    <div class="c-hdr ${style}">
+      <span class="c-flag">${FLAGS[geo]||'🌐'}</span>
+      <span class="c-name">${geo}</span>
+      <span class="c-sub">${list.length} articles</span>
+      ${trBtn}
+    </div>
+    ${feat.length?`<div class="g2">${feat.map((a,i)=>mkCard(a,i===0)).join('')}</div>`:''}
+    ${rest.map(a=>mkCard(a)).join('')}
+  </div>`;
 }
 
 // ── SIDEBAR ───────────────────────────────────────────────────
 function renderSidebar(){
-  const groups=[
-    {lbl:'Americas',   region:'Americas'},
-    {lbl:'Europe',     region:'Europe'},
-    {lbl:'Asia-Pacific',region:'AsiaPac'},
-    {lbl:'Middle East',region:'MiddleEast'},
-  ];
-  let html='';
-  groups.forEach(g=>{
-    const srcs=[...new Map(SOURCES.filter(s=>s.region===g.region).map(s=>[s.country,s])).values()];
-    html+=`<div class="sb-lbl">${g.lbl}</div>`;
-    srcs.forEach(s=>{
-      const byCountry=SOURCES.filter(x=>x.region===g.region&&x.country===s.country);
-      const cnt=byCountry.reduce((acc,x)=>{const v=sourceStatus[x.id];return acc+(typeof v==='number'?v:0);},0);
-      const anyErr=byCountry.every(x=>sourceStatus[x.id]==='err');
-      html+=`<div class="sb-item"><span class="sb-name">${flag(s.country)||''} ${s.country}</span>
-        <span class="sb-cnt ${anyErr?'err':cnt>0?'ok':''}">${cnt||'…'}</span></div>`;
-    });
-    html+=`<div class="sb-div"></div>`;
+  const all=[...SEA_COUNTRIES,...MAJOR_COUNTRIES];
+  let html=`<div class="sb-lbl">Countries</div>`;
+  all.forEach(c=>{
+    const grp=SEA_COUNTRIES.includes(c)?'SEA':'Major';
+    const cnt=articles.filter(a=>a.geo===c&&a.group===grp).length;
+    const allSrc=SOURCES.filter(s=>s.geo===c&&s.group===grp);
+    const anyLoading=allSrc.some(s=>srcStatus[s.id]==='loading'||!srcStatus[s.id]);
+    const anyErr=allSrc.length>0&&allSrc.every(s=>srcStatus[s.id]==='err');
+    html+=`<div class="sb-row"><span class="sb-name">${FLAGS[c]||''} ${c}</span>
+      <span class="sb-badge ${anyErr?'err':anyLoading&&!cnt?'loading':cnt>0?'ok':''}">${anyLoading&&!cnt?'…':cnt}</span></div>`;
   });
-  // SEA countries
-  html+=`<div class="sb-lbl">SEA Countries</div>`;
-  SEA_COUNTRIES.forEach(c=>{
-    const srcs=SOURCES.filter(s=>s.region==='SEA'&&s.country===c);
-    const cnt=srcs.reduce((a,s)=>{const v=sourceStatus[s.id];return a+(typeof v==='number'?v:0);},0);
-    const active=activeCountry===c&&activeFilter==='SEA';
-    html+=`<div class="sb-item ${active?'on':''}" onclick="setSEACountry('${c}')">
-      <span class="sb-name"><span class="sb-flag">${flag(c)}</span>${c}</span>
-      <span class="sb-cnt ${cnt>0?'ok':''}">${cnt||'…'}</span></div>`;
+  html+=`<div class="sb-div"></div><div class="sb-lbl">ASEAN</div>`;
+  const aseanCnt=articles.filter(a=>a.group==='ASEAN').length;
+  html+=`<div class="sb-row ${activeTab==='ASEAN'?'on':''}" onclick="setTab('ASEAN')">
+    <span class="sb-name">🌏 ASEAN</span><span class="sb-badge ${aseanCnt>0?'ok':''}">${aseanCnt}</span></div>`;
+  html+=`<div class="sb-div"></div><div class="sb-lbl">Official Sources</div>`;
+  ['Thailand','ASEAN','USA','Singapore'].forEach(c=>{
+    const cnt=articles.filter(a=>a.group==='Official'&&(a.geo===c||a.sub===c)).length;
+    html+=`<div class="sb-row"><span class="sb-name">${FLAGS[c]||''} ${c}</span>
+      <span class="sb-badge ${cnt>0?'ok':''}">${cnt||'…'}</span></div>`;
   });
-  html+=`<div class="sb-div"></div>`;
-  html+=`<div class="sb-lbl">Official</div>`;
-  ['Thailand','ASEAN','USA','Singapore','Vietnam','Indonesia'].forEach(c=>{
-    const srcs=SOURCES.filter(s=>s.region==='Official'&&s.country===c);
-    const cnt=srcs.reduce((a,s)=>{const v=sourceStatus[s.id];return a+(typeof v==='number'?v:0);},0);
-    html+=`<div class="sb-item ${activeOfficialCountry===c&&activeFilter==='Official'?'on':''}" onclick="setOfficialCountry('${c}')">
-      <span class="sb-name"><span class="sb-flag">${flag(c)}</span>${c}</span>
-      <span class="sb-cnt ${cnt>0?'ok':''}">${cnt||'…'}</span></div>`;
-  });
-  document.getElementById('sidebar').innerHTML=html;
+  document.getElementById('sb').innerHTML=html;
 }
 
-// ── BOARD RENDER ──────────────────────────────────────────────
+// ── BOARD ─────────────────────────────────────────────────────
 function renderBoard(){
-  const filtered=activeBoardTag?threads.filter(t=>t.tag===activeBoardTag):threads;
-
-  const tagFilters=`<div class="board-toolbar">
-    <button class="new-post-btn" onclick="togglePostForm()">+ New Post</button>
-    <button class="tag-filter-btn ${!activeBoardTag?'on':''}" onclick="setBoardTag(null)">All</button>
-    ${TAGS.map(t=>`<button class="tag-filter-btn tag-${t} ${activeBoardTag===t?'on':''}" onclick="setBoardTag('${t}')">${t}</button>`).join('')}
+  const list=activeBTag?threads.filter(t=>t.tag===activeBTag):threads;
+  const bar=`<div class="board-bar">
+    <button class="new-post-btn" onclick="togglePF()">+ New Post</button>
+    <button class="tag-fb ${!activeBTag?'on':''}" onclick="setBTag(null)">All</button>
+    ${TAGS.map(t=>`<button class="tag-fb tag-${t} ${activeBTag===t?'on':''}" onclick="setBTag('${t}')">${t}</button>`).join('')}
   </div>`;
 
-  const formHtml=showPostForm?`<div class="post-form">
-    <div class="pf-title">Share something with the room</div>
+  const form=showPF?`<div class="pf">
+    <div class="pf-hdr">Share with the room</div>
     <div class="pf-row">
-      <div><div class="pf-lbl">Your name</div><input class="pf-inp" id="pf-name" value="${currentUser}" placeholder="Anonymous"></div>
-      <div><div class="pf-lbl">Link (optional)</div><input class="pf-inp" id="pf-url" placeholder="https://…"></div>
+      <div><div class="pf-lbl">Name</div><input class="pf-i" id="pf-nm" value="${currentUser}"></div>
+      <div><div class="pf-lbl">Link (optional)</div><input class="pf-i" id="pf-url" placeholder="https://…"></div>
     </div>
-    <div class="pf-full"><div class="pf-lbl">Title *</div><input class="pf-inp" id="pf-title" placeholder="What's on your mind?"></div>
-    <div class="pf-full"><div class="pf-lbl">Details</div><textarea class="pf-ta" id="pf-body" placeholder="Your insight, tip, analysis, or anything worth sharing…"></textarea></div>
+    <div class="pf-full"><div class="pf-lbl">Title *</div><input class="pf-i" id="pf-ttl" placeholder="What are you sharing?"></div>
+    <div class="pf-full"><div class="pf-lbl">Details</div><textarea class="pf-ta" id="pf-bdy" placeholder="Your insight, tip, exclusive, analysis…"></textarea></div>
     <div class="pf-full"><div class="pf-lbl">Tag</div>
-      <div class="pf-tags">${TAGS.map(t=>`<div class="pf-tag tag-${t} ${newPostTag===t?'sel':''}" onclick="setPostTag('${t}')">${t}</div>`).join('')}</div>
+      <div class="pf-tags">${TAGS.map(t=>`<div class="pf-tag tag-${t} ${newTag===t?'sel':''}" onclick="setNTag('${t}')">${t}</div>`).join('')}</div>
     </div>
     <div class="pf-acts">
-      <button class="pf-submit" onclick="submitPost()">Post</button>
-      <button class="pf-cancel" onclick="togglePostForm()">Cancel</button>
-      <span class="pf-err" id="pf-err">Title is required.</span>
+      <button class="pf-sub" onclick="submitPost()">Post</button>
+      <button class="pf-can" onclick="togglePF()">Cancel</button>
+      <span class="pf-err" id="pf-err">Title required.</span>
     </div>
   </div>`:'';
 
-  const threadsHtml=filtered.length===0
+  const items=list.length===0
     ?`<div class="empty"><span class="ei">💬</span>No posts yet. Start the conversation.</div>`
-    :filtered.map(t=>{
-      const isOpen=openThreadId===t.id;
-      const tagCls=`th-tag tag-${t.tag}`;
+    :list.map(t=>{
+      const isOpen=openTid===t.id;
+      const ts=fmtTime(t.ts);
       return`<div class="thread">
-        <div class="thread-main" onclick="toggleThread('${t.id}')">
-          <div class="th-tag-wrap">
-            <span class="${tagCls}">${t.tag}</span>
-            <span class="th-poster">by ${t.poster||'Anonymous'} · ${ago(t.ts)}</span>
-            <span class="th-reply-count">${t.replies.length} repl${t.replies.length===1?'y':'ies'}</span>
+        <div class="thread-main" onclick="toggleT('${t.id}')">
+          <div class="th-tagrow">
+            <span class="th-tag tag-${t.tag}">${t.tag}</span>
+            <span class="th-poster">${t.poster||'Anonymous'}</span>
+            <span class="th-rc">· ${ts.ago} · ${t.replies.length} repl${t.replies.length===1?'y':'ies'}</span>
           </div>
           <div class="th-title">${t.title}</div>
           ${t.body?`<div class="th-body">${t.body}</div>`:''}
-          ${t.url?`<a class="th-url" href="${t.url}" target="_blank" onclick="event.stopPropagation()">↗ ${t.url.slice(0,70)}${t.url.length>70?'…':''}</a>`:''}
-          <div class="th-meta">
-            <button class="th-reply-btn" onclick="event.stopPropagation();openReply('${t.id}')">${isOpen?'▲ Close':'💬 Reply'}</button>
-            <button class="th-del" onclick="event.stopPropagation();delThread('${t.id}')">Delete</button>
+          ${t.url?`<a class="th-url" href="${t.url}" target="_blank" onclick="event.stopPropagation()">↗ ${t.url.slice(0,80)}${t.url.length>80?'…':''}</a>`:''}
+          <div class="th-row">
+            <button class="th-rb" onclick="event.stopPropagation();openR('${t.id}')">${isOpen?'▲ Close':'💬 Reply'}</button>
+            <button class="th-del" onclick="event.stopPropagation();delT('${t.id}')">Delete</button>
           </div>
         </div>
-        ${isOpen?`<div class="replies">
+        ${isOpen?`<div class="replies-wrap">
           ${t.replies.map(r=>`<div class="reply">
-            <div class="reply-poster">${r.poster||'Anon'} · ${ago(r.ts)}</div>
-            <div class="reply-body">${r.body}</div>
-            <button class="reply-del" onclick="delReply('${t.id}','${r.id}')">✕</button>
+            <div class="reply-l">
+              <div class="reply-poster">${r.poster||'Anonymous'}</div>
+              <div class="reply-body">${r.body}</div>
+              <div class="reply-time">${fmtTime(r.ts).ago}</div>
+            </div>
+            <button class="reply-del" onclick="delR('${t.id}','${r.id}')">✕</button>
           </div>`).join('')}
           <div class="reply-form">
             <textarea class="reply-inp" id="ri_${t.id}" placeholder="Write a reply…" rows="2"></textarea>
-            <button class="reply-post" onclick="postReply('${t.id}')">Reply</button>
+            <button class="reply-post" onclick="postR('${t.id}')">Reply</button>
           </div>
         </div>`:''}
       </div>`;
     }).join('');
 
-  return`<div class="sec-hdr green"><h2>💬 Community Board</h2><span class="sec-cnt">${threads.length} posts</span></div>
-    ${tagFilters}${formHtml}${threadsHtml}`;
+  return`<div class="c-sec">
+    <div class="c-hdr green">
+      <span class="c-flag">💬</span>
+      <span class="c-name">Community Board</span>
+      <span class="c-sub">${threads.length} posts</span>
+    </div>
+    ${bar}${form}${items}
+  </div>`;
 }
 
 // ── MAIN RENDER ───────────────────────────────────────────────
 function renderFeed(){
   const el=document.getElementById('feed');
-  if(activeFilter==='Board'){el.innerHTML=renderBoard();return;}
+  if(activeTab==='Board'){el.innerHTML=renderBoard();return;}
   if(articles.length===0){el.innerHTML=`<div class="empty"><span class="ei">◈</span>Fetching feeds…</div>`;return;}
-
   let html='';
 
-  if(activeFilter==='all'){
-    ['Americas','Europe','AsiaPac','MiddleEast'].forEach(r=>{
-      const list=getList(r);if(!list.length)return;
-      const label={Americas:'Americas',Europe:'Europe',AsiaPac:'Asia-Pacific',MiddleEast:'Middle East'}[r];
-      html+=`<div class="sec-hdr"><h2>${label}</h2><span class="sec-cnt">${list.length}</span></div>${featuredSection(list,r)}`;
-    });
-    html+=renderSEASection();
-    html+=renderASEANSection();
-    html+=renderOfficialSection();
-  } else if(activeFilter==='SEA'){
-    html=renderSEASection();
-  } else if(activeFilter==='ASEAN'){
-    html=renderASEANSection();
-  } else if(activeFilter==='Official'){
-    html=renderOfficialSection();
-  } else {
-    const list=getList(activeFilter);
-    const label={Americas:'Americas',Europe:'Europe',AsiaPac:'Asia-Pacific',MiddleEast:'Middle East'}[activeFilter]||activeFilter;
-    if(list.length)html=`<div class="sec-hdr"><h2>${label}</h2><span class="sec-cnt">${list.length}</span></div>${featuredSection(list,activeFilter)}`;
+  if(activeTab==='all'||activeTab==='SEA')
+    SEA_COUNTRIES.forEach(c=>html+=mkSec(c,'SEA'));
+
+  if(activeTab==='all'||activeTab==='Major')
+    MAJOR_COUNTRIES.forEach(c=>html+=mkSec(c,'Major'));
+
+  if(activeTab==='all'||activeTab==='ASEAN'){
+    let list=articles.filter(a=>a.group==='ASEAN');
+    if(query){const q=query.toLowerCase();list=list.filter(a=>(a.tTitle||a.title).toLowerCase().includes(q));}
+    if(list.length){
+      const feat=list.slice(0,2),rest=list.slice(2);
+      html+=`<div class="c-sec"><div class="c-hdr blue"><span class="c-flag">🌏</span>
+        <span class="c-name">ASEAN News</span><span class="c-sub">${list.length} articles</span></div>
+        ${feat.length?`<div class="g2">${feat.map((a,i)=>mkCard(a,i===0)).join('')}</div>`:''}
+        ${rest.map(a=>mkCard(a)).join('')}
+      </div>`;
+    }
+    html+=`<div class="c-sec"><div class="c-hdr blue"><span class="c-flag">📄</span>
+      <span class="c-name">ASEAN Documents</span><span class="c-sub">${ASEAN_DOCS.length} docs</span></div>
+      ${ASEAN_DOCS.map(d=>`<div class="doc-card" onclick="window.open('${d.url}','_blank')">
+        <div class="doc-icon">${d.icon}</div>
+        <div><div class="doc-title">${d.title}</div><div class="doc-meta">${d.desc}</div></div>
+      </div>`).join('')}
+    </div>`;
   }
 
-  el.innerHTML=html||`<div class="empty"><span class="ei">◫</span>No results.</div>`;
-}
+  if(activeTab==='all'||activeTab==='Official'){
+    const subs=[...new Set(SOURCES.filter(s=>s.group==='Official').map(s=>s.sub))];
+    subs.forEach(sg=>{
+      let list=articles.filter(a=>a.group==='Official'&&a.sub===sg);
+      if(query){const q=query.toLowerCase();list=list.filter(a=>(a.tTitle||a.title).toLowerCase().includes(q));}
+      if(!list.length)return;
+      const untranslated=list.filter(a=>!a.translated&&!a.translating&&a.needsTr).length;
+      const trBtn=untranslated>1?`<button class="c-tr-btn" onclick="event.stopPropagation();translateCountry('${sg}')">⟳ Translate ${untranslated}</button>`:'';
+      const feat=list.slice(0,2),rest=list.slice(2);
+      html+=`<div class="c-sec"><div class="c-hdr amber">
+        <span class="c-flag">${FLAGS[sg]||'🏛️'}</span>
+        <span class="c-name">${sg} — Official</span>
+        <span class="c-sub">${list.length} statements</span>
+        ${trBtn}
+      </div>
+      ${feat.length?`<div class="g2">${feat.map((a,i)=>mkCard(a,i===0)).join('')}</div>`:''}
+      ${rest.map(a=>mkCard(a)).join('')}
+      </div>`;
+    });
+  }
 
-function renderSEASection(){
-  const countries=SEA_COUNTRIES.filter(c=>articles.some(a=>a.region==='SEA'&&a.country===c));
-  const tabs=`<div class="ctabs">
-    <button class="ctab ${!activeCountry?'on':''}" onclick="setSEACountry(null)">All SEA</button>
-    ${countries.map(c=>`<button class="ctab ${activeCountry===c?'on':''}" onclick="setSEACountry('${c}')">${flag(c)} ${c}</button>`).join('')}
-  </div>`;
-  const list=activeCountry?getList('SEA',activeCountry):getList('SEA');
-  return`<div class="sec-hdr"><h2>Southeast Asia</h2><span class="sec-cnt">${list.length}</span></div>
-    ${tabs}${featuredSection(list,'SEA')}`;
-}
-
-function renderASEANSection(){
-  const list=getList('ASEAN');
-  const docs=ASEAN_DOCS.map(d=>`<div class="doc-card" onclick="window.open('${d.url}','_blank')">
-    <div class="doc-icon">${d.icon}</div>
-    <div><div class="doc-title">${d.title}</div><div class="doc-meta">${d.desc}</div></div>
-  </div>`).join('');
-  return`<div class="sec-hdr blue"><h2>ASEAN News</h2><span class="sec-cnt">${list.length}</span></div>
-    ${featuredSection(list,'ASEAN')}
-    <div class="sec-hdr blue" style="margin-top:1rem"><h2>ASEAN Official Documents</h2><span class="sec-cnt">${ASEAN_DOCS.length} docs</span></div>${docs}`;
-}
-
-function renderOfficialSection(){
-  const allOfficial=SOURCES.filter(s=>s.region==='Official').map(s=>s.country);
-  const countries=[...new Set(allOfficial)].filter(c=>articles.some(a=>a.region==='Official'&&a.country===c));
-  const tabs=`<div class="ctabs">
-    <button class="ctab ${!activeOfficialCountry?'on':''}" onclick="setOfficialCountry(null)">All Official</button>
-    ${countries.map(c=>`<button class="ctab ${activeOfficialCountry===c?'on':''}" onclick="setOfficialCountry('${c}')">${flag(c)} ${c}</button>`).join('')}
-  </div>`;
-  const list=activeOfficialCountry
-    ?articles.filter(a=>a.region==='Official'&&a.country===activeOfficialCountry)
-    :articles.filter(a=>a.region==='Official');
-  return`<div class="sec-hdr amber"><h2>Official Sources</h2><span class="sec-cnt">${list.length}</span></div>
-    ${tabs}${featuredSection(list,'Official')}`;
+  el.innerHTML=html||`<div class="empty"><span class="ei">◫</span>No results found.</div>`;
 }
 
 // ── BOARD ACTIONS ─────────────────────────────────────────────
-function togglePostForm(){showPostForm=!showPostForm;renderFeed();}
-function setPostTag(t){newPostTag=t;renderFeed();}
-function setBoardTag(t){activeBoardTag=t;renderFeed();}
-function toggleThread(id){openThreadId=openThreadId===id?null:id;renderFeed();}
-function openReply(id){openThreadId=id;renderFeed();setTimeout(()=>document.getElementById('ri_'+id)?.focus(),50);}
-
+function togglePF(){showPF=!showPF;renderFeed();}
+function setNTag(t){newTag=t;renderFeed();}
+function setBTag(t){activeBTag=t;renderFeed();}
+function toggleT(id){openTid=openTid===id?null:id;renderFeed();}
+function openR(id){openTid=id;renderFeed();setTimeout(()=>document.getElementById('ri_'+id)?.focus(),60);}
 function submitPost(){
-  const title=(document.getElementById('pf-title')?.value||'').trim();
-  const body=(document.getElementById('pf-body')?.value||'').trim();
+  const title=(document.getElementById('pf-ttl')?.value||'').trim();
+  const body=(document.getElementById('pf-bdy')?.value||'').trim();
   const url=(document.getElementById('pf-url')?.value||'').trim();
-  const name=(document.getElementById('pf-name')?.value||'').trim()||currentUser;
+  const name=(document.getElementById('pf-nm')?.value||'').trim()||currentUser;
   if(!title){document.getElementById('pf-err')?.classList.add('show');return;}
-  createThread(title,body,url,newPostTag,name);
-  showPostForm=false;openThreadId=threads[0]?.id||null;renderFeed();
+  newThread(title,body,url,newTag,name);
+  showPF=false;openTid=threads[0]?.id||null;renderFeed();
+  toast('Post shared to the board!');
 }
-
-function postReply(threadId){
-  const inp=document.getElementById('ri_'+threadId);
-  const body=(inp?.value||'').trim();
-  if(!body)return;
-  addReply(threadId,body,currentUser);
+function postR(tid){
+  const inp=document.getElementById('ri_'+tid);
+  const body=(inp?.value||'').trim();if(!body)return;
+  addReply(tid,body,currentUser);
   renderFeed();
-  setTimeout(()=>{const ri=document.getElementById('ri_'+threadId);if(ri)ri.focus();},50);
+  setTimeout(()=>document.getElementById('ri_'+tid)?.focus(),60);
 }
+function delT(id){if(confirm('Delete post?')){threads=threads.filter(t=>t.id!==id);saveThreads();openTid=null;renderFeed();}}
+function delR(tid,rid){const t=threads.find(x=>x.id===tid);if(t){t.replies=t.replies.filter(r=>r.id!==rid);saveThreads();renderFeed();}}
 
-function delThread(id){if(confirm('Delete this post?')){deleteThread(id);openThreadId=null;renderFeed();}}
-function delReply(tid,rid){deleteReply(tid,rid);renderFeed();}
+function setTab(f){
+  document.querySelectorAll('.nb').forEach(x=>x.classList.remove('on'));
+  document.querySelector(`[data-f="${f}"]`)?.classList.add('on');
+  activeTab=f;renderSidebar();renderFeed();
+}
 
 // ── EVENTS ────────────────────────────────────────────────────
-document.querySelectorAll('.f-btn').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.f-btn').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on');activeFilter=b.dataset.f;
-  if(activeFilter!=='SEA')activeCountry=null;
-  if(activeFilter!=='Official')activeOfficialCountry=null;
-  renderSidebar();renderFeed();
+document.querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.nb').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');activeTab=b.dataset.f;renderSidebar();renderFeed();
 }));
-document.getElementById('search').addEventListener('input',e=>{query=e.target.value.trim();renderFeed();});
-document.getElementById('refreshBtn').addEventListener('click',loadAll);
+document.getElementById('srch').addEventListener('input',e=>{query=e.target.value.trim();renderFeed();});
+document.getElementById('rfrBtn').addEventListener('click',()=>{loadAll(false);nextRefreshAt=Date.now()+REFRESH_INTERVAL;});
 
-window.setSEACountry=c=>{
-  activeCountry=c;
-  document.querySelectorAll('.f-btn').forEach(x=>x.classList.remove('on'));
-  document.querySelector('[data-f="SEA"]')?.classList.add('on');
-  activeFilter='SEA';renderSidebar();renderFeed();
-};
-window.setOfficialCountry=c=>{
-  activeOfficialCountry=c;
-  document.querySelectorAll('.f-btn').forEach(x=>x.classList.remove('on'));
-  document.querySelector('[data-f="Official"]')?.classList.add('on');
-  activeFilter='Official';renderSidebar();renderFeed();
-};
+// Expose globals
 window.translateArticle=translateArticle;
-window.translateSection=translateSection;
-window.togglePostForm=togglePostForm;
-window.setPostTag=setPostTag;
-window.setBoardTag=setBoardTag;
-window.toggleThread=toggleThread;
-window.openReply=openReply;
-window.submitPost=submitPost;
-window.postReply=postReply;
-window.delThread=delThread;
-window.delReply=delReply;
+window.translateCountry=translateCountry;
+window.toggleTheme=toggleTheme;
+window.togglePF=togglePF;window.setNTag=setNTag;window.setBTag=setBTag;
+window.toggleT=toggleT;window.openR=openR;window.submitPost=submitPost;
+window.postR=postR;window.delT=delT;window.delR=delR;window.setTab=setTab;
+window.closeBanner=closeBanner;
 </script>
 </body>
 </html>
