@@ -298,6 +298,11 @@ body{background:var(--bg);color:var(--ink);font-family:'Georgia',serif;height:10
 .empty{padding:4rem 2rem;text-align:center;font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--ink3);line-height:2.2}
 .ei{font-size:2.5rem;margin-bottom:.8rem;display:block;opacity:.18}
 
+/* ── COUNTDOWN BAR ── */
+.countdown-wrap{height:3px;background:var(--border2);flex-shrink:0;overflow:hidden;transition:height .2s}
+.countdown-wrap.hidden{height:0}
+.countdown-fill{height:100%;background:linear-gradient(90deg,var(--blue),#60a5fa);border-radius:0 2px 2px 0;transition:width 1s linear}
+
 /* ── TOAST ── */
 .toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);font-family:'Helvetica Neue',sans-serif;font-size:12px;padding:.6rem 1.2rem;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:9998;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -338,6 +343,7 @@ body{background:var(--bg);color:var(--ink);font-family:'Georgia',serif;height:10
 </header>
 
 <div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
+<div class="countdown-wrap" id="cdWrap"><div class="countdown-fill" id="cdFill" style="width:100%"></div></div>
 
 <!-- NAV -->
 <nav class="nav">
@@ -374,8 +380,9 @@ body{background:var(--bg);color:var(--ink);font-family:'Georgia',serif;height:10
 <div class="status-bar">
   <span id="statusL">—</span>
   <div class="status-r">
-    <div class="status-live"><div class="live-dot"></div><span>LIVE</span></div>
+    <div class="status-live"><div class="live-dot"></div><span>LIVE · ICT</span></div>
     <span class="next-refresh" id="nextRefresh">—</span>
+    <button onclick="toggleCountdownBar()" id="cdToggleBtn" title="Toggle refresh bar" style="font-family:'Helvetica Neue',sans-serif;font-size:9px;color:var(--ink4);background:none;border:1px solid var(--border);padding:2px 7px;border-radius:3px;cursor:pointer;letter-spacing:.04em;transition:all .15s">⏱ Bar</button>
   </div>
 </div>
 
@@ -535,7 +542,7 @@ function addReply(tid,body,poster){const t=threads.find(x=>x.id===tid);if(!t)ret
 
 // ── CLOCK & AUTO-REFRESH ──────────────────────────────────────
 function tick(){
-  document.getElementById('clock').textContent=new Date().toUTCString().slice(5,22)+' UTC';
+  document.getElementById('clock').textContent=new Date().toLocaleString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'Asia/Bangkok'})+' ICT';
   // countdown
   if(nextRefreshAt>0){
     const sec=Math.max(0,Math.ceil((nextRefreshAt-Date.now())/1000));
@@ -569,7 +576,7 @@ function fmtTime(s){
     else if(diff<1440)ago=Math.floor(diff/60)+'h ago';
     else if(diff<10080)ago=Math.floor(diff/1440)+'d ago';
     else ago=d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-    const full=d.toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    const full=d.toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'});
     return{ago,full,ts};
   }catch{return{ago:'—',full:'',ts:0};}
 }
@@ -818,27 +825,85 @@ function mkSec(geo,grp,style=''){
 // ── SIDEBAR ───────────────────────────────────────────────────
 function renderSidebar(){
   const all=[...SEA_COUNTRIES,...MAJOR_COUNTRIES];
-  let html=`<div class="sb-lbl">Countries</div>`;
-  all.forEach(c=>{
-    const grp=SEA_COUNTRIES.includes(c)?'SEA':'Major';
-    const cnt=articles.filter(a=>a.geo===c&&a.group===grp).length;
-    const allSrc=SOURCES.filter(s=>s.geo===c&&s.group===grp);
+  let html=`<div class="sb-lbl">SEA Countries</div>`;
+  SEA_COUNTRIES.forEach(c=>{
+    const cnt=articles.filter(a=>a.geo===c&&a.group==='SEA').length;
+    const allSrc=SOURCES.filter(s=>s.geo===c&&s.group==='SEA');
     const anyLoading=allSrc.some(s=>srcStatus[s.id]==='loading'||!srcStatus[s.id]);
     const anyErr=allSrc.length>0&&allSrc.every(s=>srcStatus[s.id]==='err');
-    html+=`<div class="sb-row"><span class="sb-name">${FLAGS[c]||''} ${c}</span>
+    html+=`<div class="sb-row" onclick="navToCountry('${c}','SEA')">
+      <span class="sb-name">${FLAGS[c]||''} ${c}</span>
+      <span class="sb-badge ${anyErr?'err':anyLoading&&!cnt?'loading':cnt>0?'ok':''}">${anyLoading&&!cnt?'…':cnt}</span></div>`;
+  });
+  html+=`<div class="sb-div"></div><div class="sb-lbl">Major Powers</div>`;
+  MAJOR_COUNTRIES.forEach(c=>{
+    const cnt=articles.filter(a=>a.geo===c&&a.group==='Major').length;
+    const allSrc=SOURCES.filter(s=>s.geo===c&&s.group==='Major');
+    const anyLoading=allSrc.some(s=>srcStatus[s.id]==='loading'||!srcStatus[s.id]);
+    const anyErr=allSrc.length>0&&allSrc.every(s=>srcStatus[s.id]==='err');
+    html+=`<div class="sb-row" onclick="navToCountry('${c}','Major')">
+      <span class="sb-name">${FLAGS[c]||''} ${c}</span>
       <span class="sb-badge ${anyErr?'err':anyLoading&&!cnt?'loading':cnt>0?'ok':''}">${anyLoading&&!cnt?'…':cnt}</span></div>`;
   });
   html+=`<div class="sb-div"></div><div class="sb-lbl">ASEAN</div>`;
   const aseanCnt=articles.filter(a=>a.group==='ASEAN').length;
   html+=`<div class="sb-row ${activeTab==='ASEAN'?'on':''}" onclick="setTab('ASEAN')">
-    <span class="sb-name">🌏 ASEAN</span><span class="sb-badge ${aseanCnt>0?'ok':''}">${aseanCnt}</span></div>`;
+    <span class="sb-name">🌏 ASEAN News</span><span class="sb-badge ${aseanCnt>0?'ok':''}">${aseanCnt}</span></div>`;
   html+=`<div class="sb-div"></div><div class="sb-lbl">Official Sources</div>`;
   ['Thailand','ASEAN','USA','Singapore'].forEach(c=>{
     const cnt=articles.filter(a=>a.group==='Official'&&(a.geo===c||a.sub===c)).length;
-    html+=`<div class="sb-row"><span class="sb-name">${FLAGS[c]||''} ${c}</span>
+    html+=`<div class="sb-row" onclick="navToOfficial('${c}')">
+      <span class="sb-name">${FLAGS[c]||''} ${c}</span>
       <span class="sb-badge ${cnt>0?'ok':''}">${cnt||'…'}</span></div>`;
   });
   document.getElementById('sb').innerHTML=html;
+}
+
+// Navigate to a country section — switch tab if needed, then scroll
+function navToCountry(country, grp){
+  const targetTab = grp==='SEA'?'SEA':'Major';
+  // If we're on 'all', sections already exist — just scroll
+  // If on wrong tab, switch first then scroll
+  if(activeTab!=='all' && activeTab!==targetTab){
+    document.querySelectorAll('.nb').forEach(x=>x.classList.remove('on'));
+    document.querySelector(`[data-f="${targetTab}"]`)?.classList.add('on');
+    activeTab=targetTab;
+    renderSidebar();renderFeed();
+    setTimeout(()=>scrollToSection(country),80);
+  } else {
+    scrollToSection(country);
+  }
+}
+
+function navToOfficial(country){
+  if(activeTab!=='all' && activeTab!=='Official'){
+    document.querySelectorAll('.nb').forEach(x=>x.classList.remove('on'));
+    document.querySelector('[data-f="Official"]')?.classList.add('on');
+    activeTab='Official';
+    renderSidebar();renderFeed();
+    setTimeout(()=>scrollToSection(country+' — Official'),80);
+  } else {
+    scrollToSection(country+' — Official');
+  }
+}
+
+function scrollToSection(name){
+  // Find section header containing this country name
+  const headers=document.querySelectorAll('.c-name');
+  for(const h of headers){
+    if(h.textContent.trim()===name||h.textContent.includes(name)){
+      const sec=h.closest('.c-sec');
+      if(sec){
+        sec.scrollIntoView({behavior:'smooth',block:'start'});
+        // Flash highlight
+        sec.style.transition='outline .1s';
+        sec.style.outline='2px solid var(--blue)';
+        sec.style.borderRadius='8px';
+        setTimeout(()=>{sec.style.outline='none';},1200);
+      }
+      return;
+    }
+  }
 }
 
 // ── BOARD ─────────────────────────────────────────────────────
